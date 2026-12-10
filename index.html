@@ -3,206 +3,182 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>@rojiee</title>
-  <meta name="description" content="rojiee — Roblox developer portfolio." />
+  <title>rojiee — Roblox Developer</title>
+  <meta name="description" content="rojiee — Roblox developer. Games, systems and builds." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
-<body class="locked">
+<body>
 
-  <!-- ============ BACKGROUND ============
-       Put assets/bg.mp4 (video) or assets/bg.jpg (image) to use your own background.
-       If neither exists, an animated glow background is shown. -->
-  <div class="bg">
-    <div class="bg__fallback"><i></i><i></i><i></i></div>
-    <img class="bg__img" src="assets/bg.jpg" alt="" />
-    <video class="bg__video" autoplay muted loop playsinline>
-      <source src="assets/bg.mp4" type="video/mp4" />
-    </video>
-    <div class="bg__beam"></div>
-    <div class="bg__shade"></div>
-  </div>
-  <canvas id="particles" aria-hidden="true"></canvas>
+  <!-- ============ BANNER ============
+       Put assets/banner.jpg (wide, e.g. 1920x500) for your own banner image.
+       Put assets/logo.png to replace the text logo. -->
+  <header class="banner" id="top">
+    <img class="banner__img" src="assets/banner.jpg" alt="" />
+    <svg class="banner__shards" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <polygon points="120,-20 420,40 360,200 60,150" fill="#2c2c2c"/>
+      <polygon points="360,200 420,40 560,120 500,280" fill="#1c1c1c"/>
+      <polygon points="200,150 360,200 300,290 150,280" fill="#3a3a3a"/>
+      <polygon points="880,-10 1160,60 1120,240 900,180" fill="#2a2a2a"/>
+      <polygon points="1160,60 1420,20 1420,200 1120,240" fill="#3d3d3d"/>
+      <polygon points="900,180 1120,240 1060,300 860,290" fill="#1a1a1a"/>
+      <polygon points="1240,130 1420,110 1420,300 1220,300" fill="#4a4a4a"/>
+      <path d="M1220 0 L1250 60 L1300 90 M1250 60 L1240 120 M1300 90 L1360 80 M1300 90 L1320 150" stroke="#0c0c0c" stroke-width="4" fill="none"/>
+    </svg>
+    <div class="banner__grain"></div>
+    <div class="banner__dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
 
-  <!-- Optional music: put assets/music.mp3 -->
-  <audio id="music" src="assets/music.mp3" loop preload="auto"></audio>
+    <a href="#top" class="logo">
+      <img class="logo__img" src="assets/logo.png" alt="rojiee" />
+      <span class="logo__text">
+        <span class="logo__name">rojiee</span>
+        <span class="logo__sub">roblox dev</span>
+      </span>
+    </a>
+  </header>
 
-  <!-- ============ CLICK TO ENTER ============ -->
-  <div class="enter" id="enter">
-    <p>click to enter<span class="dots">...</span></p>
-  </div>
-
-  <button class="volume" id="volume" aria-label="Toggle music">
-    <svg viewBox="0 0 24 24" class="vol-on"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3A4.5 4.5 0 0 0 14 8v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/></svg>
-    <svg viewBox="0 0 24 24" class="vol-off"><path d="M3 9v6h4l5 5V4L7 9H3zm13.6 3 2.7-2.7-1.4-1.4-2.7 2.7-2.7-2.7-1.4 1.4 2.7 2.7-2.7 2.7 1.4 1.4 2.7-2.7 2.7 2.7 1.4-1.4z"/></svg>
-  </button>
-
-  <!-- ============ PROFILE (hero) ============ -->
-  <main>
-    <section class="profile" id="top">
-      <div class="avatar">
-        <img src="assets/avatar.png" alt="rojiee avatar" />
-        <span class="avatar__fallback">R</span>
-        <span class="avatar__status" title="Available for work"></span>
+  <!-- ============ NAV ============ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <div class="nav__left">
+        <a href="#game-1">Game One</a>
+        <a href="#game-2">Game Two</a>
+        <a href="#game-3">Game Three</a>
       </div>
-
-      <h1 class="name" data-text="rojiee">rojiee</h1>
-      <p class="typed"><span id="typed"></span><span class="caret">|</span></p>
-
-      <div class="badges">
-        <span class="badge">🛠️ Scripter</span>
-        <span class="badge">🏗️ Builder</span>
-        <span class="badge">🎨 UI</span>
-        <span class="badge badge--glow">✅ Open for work</span>
+      <div class="nav__right">
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
+    </div>
+  </nav>
 
-      <!-- Discord card. Set DISCORD_ID in script.js for live status (via Lanyard). -->
-      <div class="glass discord" id="discord">
-        <div class="discord__pfp">
-          <img id="dc-avatar" src="assets/avatar.png" alt="" />
-          <span class="discord__dot" id="dc-dot"></span>
-        </div>
-        <div class="discord__info">
-          <b id="dc-name">rojiee</b>
-          <span id="dc-activity">Building something in Roblox Studio</span>
-        </div>
-        <button class="discord__copy" id="copy-discord" data-copy="rojiee" title="Copy Discord username">
-          <img src="https://cdn.simpleicons.org/discord/ffffff" alt="Discord" />
-        </button>
-      </div>
+  <!-- ============ CONTENT ============ -->
+  <main class="page">
 
-      <!-- Socials: change the href values -->
-      <nav class="socials">
-        <a href="https://www.roblox.com/users/0000000/profile" target="_blank" rel="noopener" aria-label="Roblox"><img src="https://cdn.simpleicons.org/roblox/ffffff" alt="" /></a>
-        <a href="https://discord.com/users/000000" target="_blank" rel="noopener" aria-label="Discord"><img src="https://cdn.simpleicons.org/discord/ffffff" alt="" /></a>
-        <a href="https://x.com/rojiee" target="_blank" rel="noopener" aria-label="X"><img src="https://cdn.simpleicons.org/x/ffffff" alt="" /></a>
-        <a href="https://www.tiktok.com/@rojiee" target="_blank" rel="noopener" aria-label="TikTok"><img src="https://cdn.simpleicons.org/tiktok/ffffff" alt="" /></a>
-        <a href="https://www.youtube.com/@rojiee" target="_blank" rel="noopener" aria-label="YouTube"><img src="https://cdn.simpleicons.org/youtube/ffffff" alt="" /></a>
-        <a href="https://github.com/rojiee" target="_blank" rel="noopener" aria-label="GitHub"><img src="https://cdn.simpleicons.org/github/ffffff" alt="" /></a>
-      </nav>
+    <!-- ABOUT -->
+    <section id="about" class="block">
+      <h2>About me</h2>
+      <p>
+        Hi, I'm <b>rojiee</b> — a Roblox developer who builds games end to end: gameplay scripting in Luau,
+        maps, and clean, readable UI. Replace this paragraph with a short introduction: who you are,
+        how long you've been developing, and what kind of games you love to make.
+      </p>
+      <figure class="float-right">
+        <img src="assets/profile.jpg" alt="rojiee" />
+        <figcaption>Me, probably in Roblox Studio.</figcaption>
+      </figure>
+      <p>
+        Write a little more about your journey here. What was the first thing you made? Which game are you
+        proudest of, and why? What do you focus on — smooth combat, satisfying progression, polished
+        interfaces, performance? Studios like reading about how you think, not only what tools you know.
+      </p>
+      <p>
+        End with what you're looking for: a full-time role in a studio, contract work, or commissions.
+        Keep it friendly and honest — a few short paragraphs is plenty.
+      </p>
 
-      <a href="#about" class="scroll-hint">portfolio <span>↓</span></a>
+      <ul class="facts">
+        <li><b>25M+</b><span>total visits</span></li>
+        <li><b>12</b><span>games worked on</span></li>
+        <li><b>4 yrs</b><span>with Luau</span></li>
+        <li><b>30K</b><span>peak players</span></li>
+      </ul>
     </section>
 
-    <!-- ============ ABOUT ============ -->
-    <section class="section" id="about">
-      <h2 class="title"><span>01</span> about me</h2>
-      <div class="glass about reveal">
-        <p>
-          Hey, I'm <b>rojiee</b> — a Roblox developer who loves making games that feel smooth and fun.
-          I script gameplay systems in <b>Luau</b>, build maps and design clean UI.
-          Write a short story about yourself here: how you started, what you enjoy making, and
-          what kind of projects you're looking for.
-        </p>
-        <div class="stats">
-          <div><b data-count="25">0</b><span>M+ visits</span></div>
-          <div><b data-count="12">0</b><span>games</span></div>
-          <div><b data-count="4">0</b><span>years exp</span></div>
-          <div><b data-count="30">0</b><span>K peak CCU</span></div>
-        </div>
-      </div>
+    <!-- GAME 1 — copy a whole <section class="block game"> to add more, and add a link in the nav -->
+    <section id="game-1" class="block game">
+      <h2>Game One</h2>
+      <p class="meta">Lead Scripter &nbsp;·&nbsp; Obby / Racing &nbsp;·&nbsp; 2025 &nbsp;·&nbsp; 12.4M visits</p>
+      <figure class="wide"><img src="assets/game1.jpg" alt="Game One screenshot" /></figure>
+      <p>
+        Describe the game in one or two sentences, then what you personally built: for example a
+        server-validated checkpoint system, a seasonal leaderboard, and the whole shop UI.
+        Mention a result if you have one — retention, players, or revenue went up.
+      </p>
+      <a class="play" href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">Play on Roblox →</a>
     </section>
 
-    <!-- ============ GAMES ============ -->
-    <section class="section" id="games">
-      <h2 class="title"><span>02</span> games &amp; projects</h2>
-      <div class="games">
-        <!-- Copy one <article> to add another game -->
-        <article class="glass game reveal">
-          <div class="game__thumb"><img src="assets/game1.jpg" alt="" /><span class="ph">GAME 1</span></div>
-          <div class="game__body">
-            <h3>Game Title One</h3>
-            <p class="game__role">Lead Scripter · 2025</p>
-            <p>Short description of the game and what you built — systems, UI, maps.</p>
-            <div class="game__foot">
-              <span>👁 12.4M visits</span>
-              <a href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">play ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass game reveal">
-          <div class="game__thumb"><img src="assets/game2.jpg" alt="" /><span class="ph">GAME 2</span></div>
-          <div class="game__body">
-            <h3>Game Title Two</h3>
-            <p class="game__role">Systems Programmer · 2024</p>
-            <p>Short description of the game and what you built — systems, UI, maps.</p>
-            <div class="game__foot">
-              <span>👁 8.1M visits</span>
-              <a href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">play ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass game reveal">
-          <div class="game__thumb"><img src="assets/game3.jpg" alt="" /><span class="ph">GAME 3</span></div>
-          <div class="game__body">
-            <h3>Game Title Three</h3>
-            <p class="game__role">Combat &amp; VFX · 2023</p>
-            <p>Short description of the game and what you built — systems, UI, maps.</p>
-            <div class="game__foot">
-              <span>👁 4.6M visits</span>
-              <a href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">play ↗</a>
-            </div>
-          </div>
-        </article>
-
-        <article class="glass game reveal">
-          <div class="game__thumb"><img src="assets/game4.jpg" alt="" /><span class="ph">GAME 4</span></div>
-          <div class="game__body">
-            <h3>Commission Work</h3>
-            <p class="game__role">Freelance · 2022 — now</p>
-            <p>Systems, UI and maps made for clients. Showcase clips available on request.</p>
-            <div class="game__foot">
-              <span>⭐ 30+ commissions</span>
-              <a href="#contact">hire ↗</a>
-            </div>
-          </div>
-        </article>
-      </div>
+    <!-- GAME 2 -->
+    <section id="game-2" class="block game">
+      <h2>Game Two</h2>
+      <p class="meta">Systems Programmer &nbsp;·&nbsp; Tower Defense &nbsp;·&nbsp; 2024 &nbsp;·&nbsp; 8.1M visits</p>
+      <figure class="float-left"><img src="assets/game2.jpg" alt="Game Two screenshot" /></figure>
+      <p>
+        A co-op tower defense game. Explain the core loop and your part in it: the wave director,
+        enemy pathfinding, a data-driven upgrade tree, and a projectile system that keeps hundreds
+        of units running smoothly on one server.
+      </p>
+      <p>
+        Add a second paragraph about a hard problem you solved and how — this is the part
+        recruiters remember.
+      </p>
+      <a class="play" href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">Play on Roblox →</a>
     </section>
 
-    <!-- ============ SKILLS + EXPERIENCE ============ -->
-    <section class="section" id="skills">
-      <h2 class="title"><span>03</span> skills &amp; experience</h2>
-      <div class="two">
-        <div class="glass reveal">
-          <h3 class="sub">skills</h3>
-          <div class="chips">
-            <span>Luau</span><span>Roblox Studio</span><span>OOP</span><span>Rojo</span>
-            <span>Knit</span><span>DataStore</span><span>ProfileStore</span><span>Remotes &amp; Anti-exploit</span>
-            <span>UI Design</span><span>TweenService</span><span>VFX</span><span>Animation</span>
-            <span>Building</span><span>Blender</span><span>Git</span>
-          </div>
-        </div>
-        <div class="glass reveal">
-          <h3 class="sub">experience</h3>
-          <ul class="timeline">
-            <li><b>Lead Scripter</b><span>Studio / Group Name</span><em>2025 — now</em></li>
-            <li><b>Gameplay Programmer</b><span>Studio / Group Name</span><em>2024 — 2025</em></li>
-            <li><b>Freelance Developer</b><span>Commissions</span><em>2022 — 2024</em></li>
-          </ul>
-        </div>
-      </div>
+    <!-- GAME 3 -->
+    <section id="game-3" class="block game">
+      <h2>Game Three</h2>
+      <p class="meta">Combat &amp; VFX &nbsp;·&nbsp; Battlegrounds &nbsp;·&nbsp; 2023 &nbsp;·&nbsp; 4.6M visits</p>
+      <figure class="float-right"><img src="assets/game3.jpg" alt="Game Three screenshot" /></figure>
+      <p>
+        A fighting game focused on game feel. Describe the combat framework: hitboxes, combo chains,
+        stun and ragdoll states, and effects that line up with every hit.
+      </p>
+      <p>
+        You can also link a gameplay video on YouTube here, or replace this game with commission work
+        you're allowed to show.
+      </p>
+      <a class="play" href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">Play on Roblox →</a>
     </section>
 
-    <!-- ============ CONTACT ============ -->
-    <section class="section contact" id="contact">
-      <h2 class="title"><span>04</span> contact</h2>
-      <div class="glass reveal contact__card">
-        <p>Need a scripter, builder or UI designer for your game? Let's talk.</p>
-        <div class="contact__btns">
-          <button class="btn" data-copy="rojiee">copy discord</button>
-          <a class="btn btn--ghost" href="mailto:you@example.com">email me</a>
+    <!-- SKILLS -->
+    <section id="skills" class="block">
+      <h2>What I do</h2>
+      <div class="cols">
+        <div>
+          <h3>Scripting</h3>
+          <p>Luau, OOP, server-authoritative systems, DataStores and ProfileStore, remotes and anti-exploit, Rojo &amp; Git.</p>
+        </div>
+        <div>
+          <h3>Building</h3>
+          <p>Maps and lobbies, terrain, lighting, optimisation for mobile, simple modelling in Blender.</p>
+        </div>
+        <div>
+          <h3>Interface</h3>
+          <p>Shops, inventories and HUDs that scale on phone, PC and console, with smooth tweened animation.</p>
         </div>
       </div>
-      <footer>© <span id="year"></span> rojiee</footer>
+
+      <h3 class="spaced">Experience</h3>
+      <ul class="cv">
+        <li><span>2025 — now</span> Lead Scripter, <i>Studio / Group Name</i></li>
+        <li><span>2024 — 2025</span> Gameplay Programmer, <i>Studio / Group Name</i></li>
+        <li><span>2022 — 2024</span> Freelance Developer, <i>Commissions</i></li>
+      </ul>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="block">
+      <h2>Contact</h2>
+      <p>
+        Have a project in mind, or want to work together? The fastest way to reach me is Discord.
+        I usually reply within a day.
+      </p>
+      <ul class="links">
+        <li><span>Discord</span> <a href="https://discord.com/users/000000" target="_blank" rel="noopener">rojiee</a></li>
+        <li><span>Email</span> <a href="mailto:you@example.com">you@example.com</a></li>
+        <li><span>Roblox</span> <a href="https://www.roblox.com/users/0000000/profile" target="_blank" rel="noopener">roblox.com/users/0000000</a></li>
+        <li><span>X</span> <a href="https://x.com/rojiee" target="_blank" rel="noopener">@rojiee</a></li>
+      </ul>
     </section>
   </main>
 
-  <div class="toast" id="toast">copied!</div>
+  <footer class="footer">
+    <span class="footer__logo">rojiee</span>
+    <p>© <span id="year"></span> rojiee · Roblox Developer</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>
