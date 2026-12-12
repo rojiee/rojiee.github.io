@@ -1,242 +1,150 @@
 <!DOCTYPE html>
+
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rojiee Portfolio</title>
-  <meta name="description" content="rojiee — Roblox Luau programmer. Open for commissions." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Alegreya:ital,wght@0,400;0,500;1,400&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>rojiee — Roblox Luau Programmer</title>
+<meta content="#090909" name="theme-color"/>
+<meta content="rojiee — Roblox Luau programmer. Open for scripting commissions." name="description"/>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="script.js"></script>
 </head>
-<body>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav">
+<div class="shell nav-inner">
+<a class="wordmark" href="#top">rojiee.</a>
+</div>
+</header>
+<main class="shell" id="main">
+<section aria-labelledby="hero-title" class="hero" id="intro">
+<div class="hero-content scroll-reveal">
 
-  <!-- ============ BANNER ============
-       assets/banner.jpg = your own banner image, assets/logo.png = your own logo -->
-  <header class="banner" id="top">
-    <img class="banner__img" src="assets/banner.jpg" alt="" />
-    <svg class="banner__shards" viewBox="0 0 1400 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <polygon points="120,-20 420,40 360,200 60,150" fill="#2c2c2c"/>
-      <polygon points="360,200 420,40 560,120 500,280" fill="#1c1c1c"/>
-      <polygon points="200,150 360,200 300,290 150,280" fill="#3a3a3a"/>
-      <polygon points="880,-10 1160,60 1120,240 900,180" fill="#2a2a2a"/>
-      <polygon points="1160,60 1420,20 1420,200 1120,240" fill="#333"/>
-      <polygon points="900,180 1120,240 1060,300 860,290" fill="#1a1a1a"/>
-      <polygon points="1240,130 1420,110 1420,300 1220,300" fill="#3c3c3c"/>
-      <path d="M1220 0 L1250 60 L1300 90 M1250 60 L1240 120 M1300 90 L1360 80 M1300 90 L1320 150" stroke="#0c0c0c" stroke-width="4" fill="none"/>
-    </svg>
-    <div class="banner__grain"></div>
-    <div class="banner__dust" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h1 id="hero-title">Roblox Luau<br class="desktop-break"/> Programmer.</h1>
+<p>
+          Open for scripting commissions — gameplay systems, UI and full game loops.
+          Clean, modular and secure code, built to be easy for your team to work with.
+        </p>
+</div>
+</section>
+<section class="section projects-only" id="projects">
+<div class="project-grid">
+<article class="project scroll-reveal" data-category="gameplay">
+<div class="media" data-video="assets/project1.mp4" data-youtube="">
+<img alt="Combat System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/crown.png"/>
+<button aria-label="Play Combat System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
+</div>
+<div class="project-title"><h3>Combat System</h3></div>
+<p class="tech">Hitboxes, state machines &amp; replication</p>
+<ul class="ticks">
+<li>Light / heavy attacks, block and combo chains</li>
+<li>Server-side hit validation</li>
+<li>Stun, knockback and ragdoll states</li>
+</ul>
+</article>
+<article class="project scroll-reveal" data-category="interface">
+<div class="media" data-video="assets/project2.mp4" data-youtube="">
+<img alt="Inventory System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/box.png"/>
+<button aria-label="Play Inventory System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
+</div>
+<div class="project-title"><h3>Inventory System</h3></div>
+<p class="tech">UI, data saving &amp; tables</p>
+<ul class="ticks">
+<li>Drag-and-drop slots with stacking</li>
+<li>Saved with DataStore / ProfileStore</li>
+<li>Equip and hotbar support</li>
+</ul>
+</article>
+<article class="project scroll-reveal" data-category="gameplay">
+<div class="media" data-video="assets/project3.mp4" data-youtube="">
+<img alt="Placement System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/goggles.png"/>
+<button aria-label="Play Placement System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
+</div>
+<div class="project-title"><h3>Placement System</h3></div>
+<p class="tech">CFrame math &amp; networking</p>
+<ul class="ticks">
+<li>Grid snapping and rotation</li>
+<li>Client-side preview, server-side checks</li>
+<li>Modular, easy-to-extend code</li>
+</ul>
+</article>
+<article class="project scroll-reveal" data-category="interface">
+<div class="media" data-video="assets/project4.mp4" data-youtube="">
+<img alt="Shop and UI placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/headphones.png"/>
+<button aria-label="Play Shop and UI demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
+</div>
+<div class="project-title"><h3>Shop &amp; UI</h3></div>
+<p class="tech">Interfaces, tweens &amp; monetisation</p>
+<ul class="ticks">
+<li>Shop with currencies and gamepasses</li>
+<li>Smooth tweened menus and transitions</li>
+<li>Scales on mobile, PC and console</li>
+</ul>
+</article>
+</div>
+</section>
+<section class="section about" id="about">
+<div class="about-content scroll-reveal">
+<p class="eyebrow">About</p>
+<h2>Clean code.<br/>Intentional systems.</h2>
+<p>
+          I'm rojiee, a Roblox developer who mostly enjoys building standalone systems —
+          but I can develop full games as well. I care about code that is clean,
+          organised and easy to hand over, so your team can keep working on it after I'm done.
+        </p>
 
-    <a href="#top" class="logo">
-      <img class="logo__img" src="assets/logo.png" alt="rojiee" />
-      <span class="logo__text">
-        <span class="logo__name">rojiee</span>
-        <span class="logo__sub">roblox developer</span>
-      </span>
-    </a>
-  </header>
 
-  <!-- ============ NAV ============ -->
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <div class="nav__left">
-        <a href="#projects">Projects</a>
-        <a href="#reviews" data-reviews-link>Reviews</a>
-        <a href="#terms">Terms</a>
-      </div>
-      <div class="nav__right">
-        <a href="#about">About</a>
-        <a href="#contact">Contact</a>
-      </div>
-    </div>
-  </nav>
+</div>
+</section>
+<section class="section" id="games">
+<article class="game scroll-reveal">
+<div class="game-media">
+<img alt="Game placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/head.png"/>
+<img alt="Game preview" class="real-game" loading="lazy" src="assets/game1.jpg"/>
+</div>
+<div>
+<p class="eyebrow">Game showcase</p>
+<h3>Game Name</h3>
+<p class="tech">Made from scratch</p>
+<ul class="ticks">
+<li>Full game loop and progression</li>
+<li>Stable data saving</li>
+<li>Polished UI and effects</li>
+</ul>
+<a class="btn ghost game-link" href="https://www.roblox.com/games/0000000" rel="noopener" target="_blank">Play on Roblox ↗</a>
+<span class="pending" hidden="">Game link not available yet</span>
+</div>
+</article>
+</section>
+<section class="section" id="reviews">
+<div class="vouches">
+<img alt="Client review 1" class="scroll-reveal" loading="lazy" src="assets/vouch1.png"/>
+<img alt="Client review 2" class="scroll-reveal" loading="lazy" src="assets/vouch2.png"/>
+<img alt="Client review 3" class="scroll-reveal" loading="lazy" src="assets/vouch3.png"/>
+<img alt="Client review 4" class="scroll-reveal" loading="lazy" src="assets/vouch4.png"/>
+<img alt="Client review 5" class="scroll-reveal" loading="lazy" src="assets/vouch5.png"/>
+<img alt="Client review 6" class="scroll-reveal" loading="lazy" src="assets/vouch6.png"/>
+</div>
+</section>
 
-  <main class="page">
-
-    <!-- ============ INTRO ============ -->
-    <section id="intro" class="block intro">
-      <div class="intro__head">
-        <img class="intro__pfp" src="assets/profile.jpg" alt="rojiee" />
-        <div>
-          <h1>rojiee</h1>
-          <p class="intro__role">Roblox Luau Programmer</p>
-          <p class="intro__text">
-            Open for <b>scripting commissions</b> — gameplay systems, UI and full game loops.
-            Clean, modular and secure code, built to be easy for your team to work with.
-          </p>
-        </div>
-      </div>
-
-      <!-- Quick stats: edit these to your real numbers -->
-      <ul class="facts">
-        <li><b>Open</b><span>for commissions</span></li>
-        <li><b>&lt;24h</b><span>average reply</span></li>
-        <li><b>10+</b><span>systems made</span></li>
-        <li><b>Luau</b><span>main language</span></li>
-      </ul>
-
-      <div class="intro__btns">
-        <button class="btn" data-copy="rojiee">Discord: rojiee</button>
-        <a class="btn btn--ghost" href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener">Roblox profile ↗</a>
-      </div>
-    </section>
-
-    <!-- ============ PROJECTS ============
-         Each project = one <article class="project">.
-         Video: put a YouTube ID in data-youtube="..." (the part after v= or youtu.be/)
-                OR put an mp4 in assets/ and write data-video="assets/combat.mp4".
-         If neither is set, a grey placeholder is shown. -->
-    <section id="projects" class="block">
-      <h2>My projects</h2>
-
-      <article class="project">
-        <div class="media" data-youtube="" data-video="assets/project1.mp4"></div>
-        <div class="project__body">
-          <h3>Combat System</h3>
-          <p class="project__tech">Hitboxes, state machines &amp; replication</p>
-          <ul class="ticks">
-            <li>Light / heavy attacks, block and combo chains</li>
-            <li>Server-side hit validation</li>
-            <li>Stun, knockback and ragdoll states</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="media" data-youtube="" data-video="assets/project2.mp4"></div>
-        <div class="project__body">
-          <h3>Inventory System</h3>
-          <p class="project__tech">UI, data saving &amp; tables</p>
-          <ul class="ticks">
-            <li>Drag-and-drop slots with stacking</li>
-            <li>Saved with DataStore / ProfileStore</li>
-            <li>Equip and hotbar support</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="media" data-youtube="" data-video="assets/project3.mp4"></div>
-        <div class="project__body">
-          <h3>Placement System</h3>
-          <p class="project__tech">CFrame math &amp; networking</p>
-          <ul class="ticks">
-            <li>Grid snapping and rotation</li>
-            <li>Client-side preview, server-side checks</li>
-            <li>Modular, easy-to-extend code</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="project">
-        <div class="media" data-youtube="" data-video="assets/project4.mp4"></div>
-        <div class="project__body">
-          <h3>Shop &amp; UI</h3>
-          <p class="project__tech">Interfaces, tweens &amp; monetisation</p>
-          <ul class="ticks">
-            <li>Shop with currencies and gamepasses</li>
-            <li>Smooth tweened menus and transitions</li>
-            <li>Scales on mobile, PC and console</li>
-          </ul>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ GAMES ============ -->
-    <section id="games" class="block">
-      <h2>Games</h2>
-      <article class="game">
-        <img class="game__thumb" src="assets/game1.jpg" alt="" />
-        <div class="game__body">
-          <h3>Game Name</h3>
-          <p class="project__tech">Made from scratch</p>
-          <ul class="ticks">
-            <li>Full game loop and progression</li>
-            <li>Stable data saving</li>
-            <li>Polished UI and effects</li>
-          </ul>
-          <a class="play" href="https://www.roblox.com/games/0000000" target="_blank" rel="noopener">Play on Roblox →</a>
-        </div>
-      </article>
-    </section>
-
-    <!-- ============ REVIEWS ============
-         Put screenshots of client vouches in assets/vouch1.png ... vouch6.png.
-         This section hides itself if there are no images. -->
-    <section id="reviews" class="block">
-      <h2>Reviews</h2>
-      <div class="vouches">
-        <img src="assets/vouch1.png" alt="Client review" />
-        <img src="assets/vouch2.png" alt="Client review" />
-        <img src="assets/vouch3.png" alt="Client review" />
-        <img src="assets/vouch4.png" alt="Client review" />
-        <img src="assets/vouch5.png" alt="Client review" />
-        <img src="assets/vouch6.png" alt="Client review" />
-      </div>
-    </section>
-
-    <!-- ============ ABOUT ============ -->
-    <section id="about" class="block">
-      <h2>About me</h2>
-      <p>
-        I'm <b>rojiee</b>, a Roblox developer who mostly enjoys building standalone systems — but I can
-        develop full games as well. I care about code that is clean, organised and easy to hand over,
-        so your team can keep working on it after I'm done.
-      </p>
-      <h3 class="spaced">What I do</h3>
-      <ul class="ticks ticks--two">
-        <li>Combat &amp; weapon systems</li>
-        <li>Economy: shops, rewards, progression</li>
-        <li>Inventory &amp; data saving</li>
-        <li>UI scripting with tweens &amp; polish</li>
-        <li>Basic anti-exploit protection</li>
-        <li>Optimisation (FPS / networking)</li>
-      </ul>
-    </section>
-
-    <!-- ============ TERMS ============ -->
-    <section id="terms" class="block">
-      <h2>Terms</h2>
-      <div class="terms">
-        <div>
-          <h3>Payment</h3>
-          <ul class="ticks">
-            <li>50% upfront, 50% on completion</li>
-            <li>Robux (group payout / gamepass)</li>
-            <li>Price depends on the size of the task</li>
-          </ul>
-        </div>
-        <div>
-          <h3>Process</h3>
-          <ul class="ticks">
-            <li>Clear scope agreed before starting</li>
-            <li>Regular progress updates</li>
-            <li>Small fixes after delivery included</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ============ CONTACT ============ -->
-    <section id="contact" class="block">
-      <h2>Contact</h2>
-      <p>Want to work together? Message me on Discord — I usually reply within a day.</p>
-      <ul class="links">
-        <li><span>Discord</span> <button class="linklike" data-copy="rojiee">rojiee <small>(click to copy)</small></button></li>
-        <li><span>Roblox</span> <a href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener">roblox.com/users/3152386641</a></li>
-      </ul>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span class="footer__logo">rojiee</span>
-    <p>© <span id="year"></span> rojiee · Roblox Developer</p>
-  </footer>
-
-  <div class="toast" id="toast">copied!</div>
-
-  <script src="script.js"></script>
+<section aria-label="Contact links" class="section contact contact-icons-only" id="contact">
+<div class="icon-contact-grid scroll-reveal">
+<button aria-label="Copy Discord username" class="icon-only-link" data-copy="rojiee" type="button">
+<img alt="" class="social-icon large" src="assets/portfolio-ui/discord.png"/>
+</button>
+<a aria-label="Roblox profile" class="icon-only-link" href="https://www.roblox.com/users/3152386641/profile" rel="noopener" target="_blank">
+<img alt="" class="social-icon large" src="assets/portfolio-ui/roblox.png"/>
+</a>
+<a aria-label="Twitter / X profile" class="icon-only-link" href="https://x.com/r0jiie_" rel="noopener noreferrer" target="_blank">
+<img alt="" class="social-icon large" src="assets/portfolio-ui/twitter.png"/>
+</a>
+</div>
+</section>
+</main>
+<footer class="shell footer minimal-footer">
+<a class="wordmark" href="#top">rojiee<span>.</span></a>
+<p class="copyright">© <span id="year">2026</span> rojiee. All rights reserved.</p></footer>
+<div aria-live="polite" id="toast" role="status"></div>
 </body>
 </html>

@@ -1,99 +1,141 @@
-// ---------- helpers ----------
-const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-function onMissing(img, fn) {
-  if (img.complete && img.naturalWidth === 0) fn();
-  else img.addEventListener("error", fn);
-}
+(() => {
+  'use strict';
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
 
-// ---------- banner + logo: fall back to the drawn banner / text logo ----------
-$$(".banner__img, .logo__img").forEach((img) => onMissing(img, () => img.classList.add("hidden")));
+  // Project thumbnails use the supplied transparent placeholders.
+  $$('.media').forEach(box => {
+    const button = box.querySelector('.play-demo');
+    const mp4 = box.dataset.video?.trim();
+    const yt = box.dataset.youtube?.trim();
 
-// ---------- profile picture: fall back to a letter ----------
-$$(".intro__pfp").forEach((img) =>
-  onMissing(img, () => {
-    const box = document.createElement("div");
-    box.className = "intro__pfp";
-    box.textContent = "R";
-    img.replaceWith(box);
-  })
-);
-
-// ---------- game thumbnails: grey box ----------
-$$("img.game__thumb").forEach((img) =>
-  onMissing(img, () => {
-    const box = document.createElement("div");
-    box.className = "game__thumb";
-    img.replaceWith(box);
-  })
-);
-
-// ---------- project videos: YouTube id, else mp4, else placeholder ----------
-$$(".media").forEach((box) => {
-  const yt = (box.dataset.youtube || "").trim();
-  const mp4 = (box.dataset.video || "").trim();
-  if (yt) {
-    const f = document.createElement("iframe");
-    f.src = `https://www.youtube-nocookie.com/embed/${yt}?rel=0`;
-    f.title = "Project video";
-    f.loading = "lazy";
-    f.allow = "accelerometer; encrypted-media; gyroscope; picture-in-picture";
-    f.allowFullscreen = true;
-    box.appendChild(f);
-  } else if (mp4) {
-    const v = document.createElement("video");
-    v.src = mp4; v.muted = true; v.loop = true; v.playsInline = true; v.controls = true; v.preload = "metadata";
-    v.addEventListener("error", () => { v.remove(); box.classList.add("media--empty"); });
-    box.appendChild(v);
-  } else {
-    box.classList.add("media--empty");
-  }
-});
-
-// ---------- reviews: hide missing screenshots, hide section if none ----------
-const vouches = $$(".vouches img");
-let missing = 0;
-const checkReviews = () => {
-  if (missing === vouches.length) {
-    $("#reviews").style.display = "none";
-    $$("[data-reviews-link]").forEach((a) => (a.style.display = "none"));
-  }
-};
-vouches.forEach((img) => onMissing(img, () => { img.remove(); missing++; checkReviews(); }));
-
-// ---------- copy Discord ----------
-const toast = $("#toast");
-$$("[data-copy]").forEach((b) =>
-  b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
-    toast.textContent = `Copied: ${b.dataset.copy}`;
-    toast.classList.add("show");
-    setTimeout(() => toast.classList.remove("show"), 1600);
-  })
-);
-
-// ---------- fade sections in ----------
-const io = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    if (yt) {
+      button.hidden = false;
+      button.addEventListener('click', () => {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.youtube-nocookie.com/embed/' + encodeURIComponent(yt) + '?rel=0&autoplay=1';
+        f.title = button.getAttribute('aria-label');
+        f.allow = 'autoplay; encrypted-media; picture-in-picture';
+        f.allowFullscreen = true;
+        box.append(f);
+        button.hidden = true;
+      });
+    } else if (mp4) {
+      const v = document.createElement('video');
+      v.controls = true;
+      v.muted = true;
+      v.playsInline = true;
+      v.preload = 'metadata';
+      v.hidden = true;
+      v.src = mp4;
+      v.addEventListener('loadedmetadata', () => button.hidden = false, { once: true });
+      v.addEventListener('error', () => {
+        button.hidden = true;
+        v.remove();
+      }, { once: true });
+      box.append(v);
+      button.addEventListener('click', () => {
+        v.hidden = false;
+        button.hidden = true;
+        v.play().catch(() => {});
+      });
+    }
   });
-}, { threshold: 0.05 });
-$$(".block").forEach((b) => io.observe(b));
 
-// ---------- highlight current section in nav ----------
-const links = $$(".nav a");
-const spy = new IntersectionObserver((entries) => {
-  entries.forEach((e) => {
-    if (!e.isIntersecting) return;
-    links.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id));
-  });
-}, { rootMargin: "-45% 0px -50% 0px" });
-$$("section[id]").forEach((s) => spy.observe(s));
+  function onMissing(img, fn) {
+    if (img.complete && !img.naturalWidth) fn();
+    else img.addEventListener('error', fn, { once: true });
+  }
 
-// ---------- subtle banner parallax ----------
-const banner = $(".banner__img");
-addEventListener("scroll", () => {
-  if (scrollY < 300) banner.style.transform = `translateY(${scrollY * 0.35}px)`;
-}, { passive: true });
+  $$('.real-game').forEach(img => onMissing(img, () => img.remove()));
 
-$("#year").textContent = new Date().getFullYear();
+  const vouches = $$('.vouches img');
+  let missing = 0;
+  vouches.forEach(img => onMissing(img, () => {
+    img.remove();
+    if (++missing === vouches.length) {
+      const reviews = $('#reviews');
+      if (reviews) reviews.hidden = true;
+    }
+  }));
+
+  const gameLink = $('.game-link');
+  const pending = $('.pending');
+  if (gameLink && gameLink.href.endsWith('/0000000')) {
+    gameLink.hidden = true;
+    if (pending) pending.hidden = false;
+  }
+
+  let timer;
+  const toast = $('#toast');
+  function notify(message) {
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(timer);
+    timer = setTimeout(() => toast.classList.remove('show'), 2200);
+  }
+
+  $$('[data-copy]').forEach(button => button.addEventListener('click', async () => {
+    const value = button.dataset.copy;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(value);
+      } else {
+        const el = document.createElement('textarea');
+        el.value = value;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.append(el);
+        el.select();
+        const ok = document.execCommand('copy');
+        el.remove();
+        if (!ok) throw Error('Copy unavailable');
+      }
+      notify('Copied: ' + value);
+    } catch {
+      notify('Discord username: ' + value);
+    }
+  }));
+
+  const year = $('#year');
+  if (year) year.textContent = new Date().getFullYear();
+
+  // Enter from the direction of scrolling; exit and replay on re-entry.
+  // No scroll hijacking or background animation. Use native intersection events.
+  if ('IntersectionObserver' in window && window.matchMedia) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const blocks = $$('.scroll-reveal');
+    let observer;
+    function setupMotion() {
+      if (observer) observer.disconnect();
+      document.documentElement.classList.remove('motion-ready');
+      blocks.forEach(el => el.classList.remove('is-out'));
+      if (motion.matches) return;
+      observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (!entry.isIntersecting || entry.intersectionRatio < 0.06) {
+            const top = entry.rootBounds ? entry.rootBounds.top : 0;
+            const bottom = entry.rootBounds ? entry.rootBounds.bottom : innerHeight;
+            el.style.setProperty('--reveal-offset', entry.boundingClientRect.top < (top + bottom) / 2 ? '-14px' : '14px');
+            el.classList.add('is-out');
+          } else {
+            el.classList.remove('is-out');
+          }
+        });
+      }, {rootMargin:'-8px 0px -12px 0px', threshold:[0,0.06]});
+      blocks.forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top >= innerHeight || r.bottom <= 0) {
+          el.style.setProperty('--reveal-offset', r.bottom <= 0 ? '-14px' : '14px');
+          el.classList.add('is-out');
+        }
+        observer.observe(el);
+      });
+      requestAnimationFrame(() => document.documentElement.classList.add('motion-ready'));
+    }
+    setupMotion();
+    if (motion.addEventListener) motion.addEventListener('change', setupMotion);
+  }
+})();
