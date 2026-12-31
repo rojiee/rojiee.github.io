@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rojiee: Roblox games</title>
 <meta name="description" content="The full Roblox games built and published by rojiee.">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta property="og:title" content="rojiee: Roblox games">
 <meta property="og:description" content="The full Roblox games built and published by rojiee.">
 <link rel="canonical" href="https://rojiee.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://rojiee.pages.dev/assets/game-90269872735566.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%233a0d12' d='M0 0h4v16H0z'/%3E%3Cpath fill='%231d5529' d='M4 0h4v16H4z'/%3E%3Cpath fill='%231560b8' d='M8 0h4v16H8z'/%3E%3Cpath fill='%23ffc93c' d='M12 0h4v16h-4z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffc800' d='M3 3h10v4H7v6H3z'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@300;400;600&display=swap">
 <link rel="stylesheet" href="style.css">
 <script defer src="script.js"></script>
 </head>
@@ -22,22 +22,36 @@
 <a class="skip" href="#one-more-shift">Skip to the games</a>
 
 <header class="intro" id="top">
-<div class="intro-text">
-<h1>rojiee makes Roblox games</h1>
-<p>Full projects, built and published. Pick one to take a look.</p>
+<img class="scene" src="assets/game-115394326437336.png" alt="">
+<div class="bar">
+<h1>rojiee</h1>
+<p>Roblox games,<br>full projects only</p>
+<nav aria-label="Page"><a href="#games">Games</a><a href="#contact">Contact</a></nav>
 </div>
-<nav class="lineup" aria-label="Games">
-<a class="shift" href="#one-more-shift"><img src="assets/game-115394326437336.png" alt=""><span>One More Shift</span></a>
-<a class="warung" href="#warung-kita"><img src="assets/game-90269872735566.png" alt=""><span>Warung Kita</span></a>
-<a class="quiz" href="#malay-quiz-duels"><img src="assets/game-80281242431775.png" alt=""><span>Malay Quiz Duels</span></a>
-<a class="outfit" href="#outfit-editor"><img src="assets/game-104889358353251.png" alt=""><span>Outfit Editor</span></a>
-</nav>
+<div class="opening">
+<ul class="cases" aria-label="Games">
+<li><a class="case" href="#one-more-shift"><span class="spine" aria-hidden="true">One More Shift</span><img src="assets/game-115394326437336.png" alt=""><span class="label"><b>One More Shift</b><i>Horror</i></span></a></li>
+<li><a class="case" href="#warung-kita"><span class="spine" aria-hidden="true">Warung Kita</span><img src="assets/game-90269872735566.png" alt=""><span class="label"><b>Warung Kita</b><i>Tycoon</i></span></a></li>
+<li><a class="case" href="#malay-quiz-duels"><span class="spine" aria-hidden="true">Malay Quiz Duels</span><img src="assets/game-80281242431775.png" alt=""><span class="label"><b>Malay Quiz Duels</b><i>Quiz</i></span></a></li>
+<li><a class="case" href="#outfit-editor"><span class="spine" aria-hidden="true">Outfit Editor</span><img src="assets/game-104889358353251.png" alt=""><span class="label"><b>Outfit Editor</b><i>Avatar</i></span></a></li>
+</ul>
+<p class="lede"><span>I'm rojiee, a Roblox developer.</span> This is a showcase of the full games I have built and published, each one made to be played from start to finish.</p>
+<a class="button" href="#games">See the games</a>
+</div>
 </header>
 
-<main>
+<main id="games">
+<div class="statement">
+<p>Four full<br>games</p>
+<p>Playable on<br>Roblox</p>
+</div>
+
 <!-- Name, player count and pictures are refreshed from Roblox by scripts/update-games.mjs -->
 <article class="game shift" id="one-more-shift" data-place="115394326437336">
+<div class="title">
 <h2>One More Shift</h2>
+<span class="count" aria-hidden="true">/01</span>
+</div>
 <div class="art">
 <img class="lead" src="assets/game-115394326437336.png" width="768" height="432" alt="One More Shift key art">
 <!--shots-->
@@ -53,12 +67,15 @@
 <dl>
 <div><dt>Genre</dt><dd>Horror</dd></div>
 </dl>
-<a class="play" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener">Play One More Shift</a>
+<a class="button" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener">Play One More Shift</a>
 </div>
 </article>
 
 <article class="game warung" id="warung-kita" data-place="90269872735566" data-thumb="2">
+<div class="title">
 <h2>Warung Kita</h2>
+<span class="count" aria-hidden="true">/02</span>
+</div>
 <div class="art">
 <img class="lead" src="assets/game-90269872735566.png" width="768" height="432" loading="lazy" alt="Warung Kita key art">
 <!--shots-->
@@ -75,12 +92,15 @@
 <div><dt>Genre</dt><dd>Tycoon</dd></div>
 <div><dt>Players</dt><dd>Up to <span data-players="">6</span></dd></div>
 </dl>
-<a class="play" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener">Play Warung Kita</a>
+<a class="button" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener">Play Warung Kita</a>
 </div>
 </article>
 
 <article class="game quiz" id="malay-quiz-duels" data-place="80281242431775">
+<div class="title">
 <h2>Malay Quiz Duels</h2>
+<span class="count" aria-hidden="true">/03</span>
+</div>
 <div class="art">
 <img class="lead" src="assets/game-80281242431775.png" width="768" height="432" loading="lazy" alt="Malay Quiz Duels key art">
 <!--shots--><!--/shots-->
@@ -91,12 +111,15 @@
 <div><dt>Genre</dt><dd>Quiz</dd></div>
 <div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
 </dl>
-<a class="play" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener">Play Malay Quiz Duels</a>
+<a class="button" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener">Play Malay Quiz Duels</a>
 </div>
 </article>
 
 <article class="game outfit" id="outfit-editor" data-place="104889358353251">
+<div class="title">
 <h2>Outfit Editor</h2>
+<span class="count" aria-hidden="true">/04</span>
+</div>
 <div class="art">
 <img class="lead" src="assets/game-104889358353251.png" width="768" height="432" loading="lazy" alt="Outfit Editor key art">
 <!--shots--><!--/shots-->
@@ -107,13 +130,12 @@
 <div><dt>Genre</dt><dd>Avatar</dd></div>
 <div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
 </dl>
-<a class="play" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener">Play Outfit Editor</a>
+<a class="button" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener">Play Outfit Editor</a>
 </div>
 </article>
 </main>
 
-<footer>
-<p class="sign">rojiee</p>
+<footer id="contact">
 <ul>
 <li><a href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener">Roblox profile</a></li>
 <li><a href="https://x.com/r0jiie_" target="_blank" rel="noopener noreferrer">X</a></li>
@@ -121,6 +143,7 @@
 <li><a href="#top">Back to top</a></li>
 </ul>
 <p class="status" role="status"></p>
+<p class="sign" aria-hidden="true">rojiee</p>
 </footer>
 </body>
 </html>
