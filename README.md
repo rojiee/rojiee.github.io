@@ -12,6 +12,8 @@ Teks dan genre setiap game ditulis sendiri dalam `index.html`. `assets/preview.j
 
 `functions/stats.js` berjalan di Cloudflare Pages (alamat `/stats`) dan memberi jumlah pemain, visits dan likes terkini, disimpan 60 saat. Kalau ia gagal, laman tunjuk angka daripada auto-update. Game baharu dalam `index.html` disertakan secara automatik.
 
+`functions/avatar.js` (alamat `/avatar`) memberi gambar profil Roblox terkini, disimpan 5 minit, supaya outfit baharu terus nampak.
+
 ## Link terus ke satu game
 
 Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
