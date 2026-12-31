@@ -1,6 +1,6 @@
 # rojiee.github.io
 
-Showcase game Roblox oleh rojiee: https://rojiee.github.io
+Showcase game Roblox oleh rojiee: https://rojiee.pages.dev
 
 ## Auto-update
 
