@@ -39,6 +39,33 @@ refreshStats();
 setInterval(refreshStats, 60000);
 document.addEventListener('visibilitychange', refreshStats);
 
+// Each card enters once, when it first comes into view. Cards side by side follow one another.
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function openPicture(lead) {
+  if (calm) return;
+  lead.classList.remove('dots');
+  void lead.offsetWidth;
+  lead.classList.add('dots');
+}
+document.addEventListener('animationend', event => {
+  if (event.animationName === 'dots') event.target.classList.remove('dots');
+  if (event.animationName === 'rise') event.target.classList.remove('enter');
+});
+if (!calm) {
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(entry => entry.isIntersecting).forEach(({ target }, i) => {
+      seen.unobserve(target);
+      target.style.setProperty('--delay', `${i * 0.12}s`);
+      target.classList.replace('wait', 'enter');
+      openPicture(target.querySelector('.lead'));
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.game').forEach(card => {
+    card.classList.add('wait');
+    seen.observe(card);
+  });
+}
+
 // Small pictures swap the large one. Without JavaScript they open the picture itself.
 document.querySelectorAll('.shots').forEach(shots => {
   const lead = shots.closest('.game').querySelector('.lead');
@@ -46,7 +73,9 @@ document.querySelectorAll('.shots').forEach(shots => {
   links.forEach(link => link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
+    lead.closest('.game').style.removeProperty('--delay');
     lead.src = link.href;
+    lead.decode().then(() => openPicture(lead), () => {});
     links.forEach(other => other.removeAttribute('aria-current'));
     link.setAttribute('aria-current', 'true');
     lead.scrollIntoView({ block: 'nearest' });

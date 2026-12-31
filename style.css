@@ -51,7 +51,7 @@ h1 { font-size: clamp(2rem, 11.5vw, 3.8rem); }
 
 .catalog { display: grid; gap: 18px; }
 .game { overflow: hidden; border-radius: 14px; background: #000; box-shadow: 0 0 0 1px #ffffff4d; scroll-margin-top: 16px; }
-.cover { display: block; }
+.cover { display: block; overflow: hidden; }
 .lead { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #222; }
 .info { padding: 18px 16px 6px; }
 h2 { font-size: clamp(1.35rem, 6.6vw, 1.8rem); overflow-wrap: break-word; }
@@ -75,6 +75,27 @@ details p { padding-bottom: 14px; }
 .shots a[aria-current] { box-shadow: 0 0 0 3px #fff; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
+/* Motion: a card rises into view while its picture opens through halftone dots, like the background.
+   script.js adds .wait and .enter; without it the cards simply show. */
+@property --dot { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } }
+@keyframes dots { from { --dot: 0%; } to { --dot: 100%; } }
+.game.wait { opacity: 0; }
+.game.enter { animation: rise .6s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) backwards; }
+.lead.dots {
+  -webkit-mask: radial-gradient(circle, #000 var(--dot), #0000 calc(var(--dot) + 6%)) 50% 50% / 16px 16px;
+  mask: radial-gradient(circle, #000 var(--dot), #0000 calc(var(--dot) + 6%)) 50% 50% / 16px 16px;
+  animation: dots .9s ease-out var(--delay, 0s) backwards;
+}
+.lead { transition: transform .5s cubic-bezier(.2, .7, .2, 1); }
+@media (hover: hover) { .game:hover .lead { transform: scale(1.05); } }
+.play:active { transform: scale(.98); }
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+  details::details-content { height: 0; overflow: clip; transition: height .3s ease-out, content-visibility .3s allow-discrete; }
+  details[open]::details-content { height: auto; }
+}
+
 footer { display: grid; place-items: center; padding: 28px 0 calc(28px + env(safe-area-inset-bottom)); }
 footer a { padding: 12px 22px; border-radius: 24px; background: #000; font-weight: 600; text-decoration: none; }
 footer a:hover { background: #fff; color: #000; }
@@ -97,5 +118,7 @@ footer a:hover { background: #fff; color: #000; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
-  *, *::before, *::after { transition: none !important; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+  details::details-content { transition: none; }
+  .game:hover .lead { transform: none; }
 }
