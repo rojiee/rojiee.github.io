@@ -6,7 +6,7 @@ Katalog game Roblox oleh rojiee: https://rojiee.pages.dev
 
 Setiap 6 jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain, gambar game dan gambar profil dari Roblox, kemudian commit kalau ada perubahan. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
 
-Teks, genre dan kata carian setiap game ditulis sendiri dalam `index.html`. `assets/preview.jpg` ialah gambar yang keluar bila link dikongsi; ia tidak dikemas kini secara automatik.
+Teks dan genre setiap game ditulis sendiri dalam `index.html`. `assets/preview.jpg` ialah gambar yang keluar bila link dikongsi; ia tidak dikemas kini secara automatik.
 
 ## Link terus ke satu game
 
@@ -14,8 +14,9 @@ Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
 
 ## Tambah game
 
-1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), `data-tags` (kata carian), teks, link dan nombor dalam nama fail gambar.
+1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), teks, link dan nombor dalam nama fail gambar.
 2. Tambah satu baris warna di bahagian atas `style.css`.
-3. Jalankan workflow di atas supaya gambar dimuat turun.
+3. Kalau mahu, tambah gambarnya dalam `<div class="wall">` (latar belakang).
+4. Jalankan workflow di atas supaya gambar dimuat turun.
 
 `data-thumb="2"` menjadikan gambar kedua di page Roblox sebagai gambar utama.
