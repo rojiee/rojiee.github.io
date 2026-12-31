@@ -27,4 +27,4 @@ Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
 
 ## Latar video
 
-`assets/background.mp4` (desktop) dan `assets/background-mobile.mp4` (telefon), dengan gambar pegun `.jpg` untuk setiap satu. Video asal dari Vecteezy.
+`assets/background.mp4` (desktop) dan `assets/background-mobile.mp4` (telefon), dengan gambar pegun `.jpg` untuk setiap satu. Video asal menegak (1080×1920); versi desktop ialah video yang sama, dipusing 90°.
