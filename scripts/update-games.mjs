@@ -1,4 +1,4 @@
-// Updates index.html from Roblox: game names, max players, pictures and the profile picture.
+// Updates index.html from Roblox: game names, max players, visits, likes, pictures and the profile picture.
 // A game takes part when its <article> has data-place="PLACE_ID".
 // data-thumb="2" makes the second picture on the Roblox page the main one (default: first).
 // Run: node scripts/update-games.mjs            (add --dry-run to change nothing)
@@ -10,6 +10,7 @@ const root = new URL('../', import.meta.url);
 const page = new URL('index.html', root);
 const dryRun = process.argv.includes('--dry-run');
 
+const short = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
 const escapeHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 async function get(url) {
@@ -41,8 +42,9 @@ function gallery(place, name, count) {
 async function check(card, place) {
   const { universeId } = await getJson(`https://apis.roblox.com/universes/v1/places/${place}/universe`);
   if (!universeId) throw new Error('no such place');
-  const [games, thumbs] = await Promise.all([
+  const [games, votes, thumbs] = await Promise.all([
     getJson(`https://games.roblox.com/v1/games?universeIds=${universeId}`),
+    getJson(`https://games.roblox.com/v1/games/votes?universeIds=${universeId}`),
     getJson(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=10&defaults=true&size=768x432&format=Webp`),
   ]);
 
@@ -54,6 +56,10 @@ async function check(card, place) {
   if (game?.id === universeId) {
     name = escapeHtml(game.name.trim()) || oldName;
     updated = updated.replace(/(<span data-players="">)\d+(<\/span>)/, (all, a, b) => a + game.maxPlayers + b);
+    for (const [stat, value] of [['visits', game.visits], ['likes', votes.data?.[0]?.upVotes]]) {
+      if (value === undefined) continue;
+      updated = updated.replace(new RegExp(`(<dd data-stat="${stat}">)[^<]*`), (all, a) => a + short.format(value));
+    }
   } else {
     console.log(`${place}: details hidden by Roblox, keeping current text`);
   }
@@ -68,7 +74,7 @@ async function check(card, place) {
   } else {
     console.log(`${place}: pictures not ready, keeping current ones`);
   }
-  return { card, updated, oldName, name };
+  return { card, updated, oldName, name, visits: game?.id === universeId ? game.visits : undefined };
 }
 
 // The profile picture beside the name at the top of the page.
@@ -89,6 +95,11 @@ for (const [i, result] of results.entries()) {
   if (result.status === 'rejected') console.log(`${cards[i][1]}: skipped, ${result.reason.message}`);
   else html = html.replace(result.value.card, () => result.value.updated);
 }
+// Totals above the catalogue. Total visits changes only when every game answered.
+const total = (stat, value) => { html = html.replace(new RegExp(`(<dd data-total="${stat}">)[^<]*`), (all, a) => a + short.format(value)); };
+const visits = results.map(r => r.value?.visits);
+if (visits.length && visits.every(Number.isFinite)) total('visits', visits.reduce((a, b) => a + b));
+total('games', cards.length);
 // Names also appear in links and picture descriptions, so they are changed across the whole page.
 for (const { value } of results) {
   if (value && value.name !== value.oldName) {
