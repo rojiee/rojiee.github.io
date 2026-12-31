@@ -15,8 +15,10 @@ Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
 ## Tambah game
 
 1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), teks, link dan nombor dalam nama fail gambar.
-2. Tambah satu baris warna di bahagian atas `style.css`.
-3. Kalau mahu, tambah gambarnya dalam `<div class="wall">` (latar belakang).
-4. Jalankan workflow di atas supaya gambar dimuat turun.
+2. Jalankan workflow di atas supaya gambar dimuat turun.
 
 `data-thumb="2"` menjadikan gambar kedua di page Roblox sebagai gambar utama.
+
+## Latar video
+
+`assets/background.mp4` (desktop) dan `assets/background-mobile.mp4` (telefon), dengan gambar pegun `.jpg` untuk setiap satu. Video asal dari Vecteezy.

@@ -1,3 +1,10 @@
+// Visitors who ask for less motion or less data get the still picture.
+const video = document.querySelector('.backdrop video');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) {
+  video.querySelectorAll('source').forEach(source => source.remove());
+  video.load();
+}
+
 // Small pictures swap the large one. Without JavaScript they open the picture itself.
 document.querySelectorAll('.shots').forEach(shots => {
   const lead = shots.closest('.game').querySelector('.lead');
