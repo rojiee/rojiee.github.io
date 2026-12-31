@@ -1,17 +1,21 @@
 # rojiee.github.io
 
-Showcase game Roblox oleh rojiee: https://rojiee.pages.dev
+Katalog game Roblox oleh rojiee: https://rojiee.pages.dev
 
 ## Auto-update
 
-Setiap 6 jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain dan gambar dari Roblox, kemudian commit kalau ada perubahan. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
+Setiap 6 jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain, gambar game dan gambar profil dari Roblox, kemudian commit kalau ada perubahan. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
 
-Penerangan dan genre setiap game ditulis sendiri dalam `index.html`.
+Teks, genre dan kata carian setiap game ditulis sendiri dalam `index.html`. `assets/preview.jpg` ialah gambar yang keluar bila link dikongsi; ia tidak dikemas kini secara automatik.
+
+## Link terus ke satu game
+
+Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
 
 ## Tambah game
 
-1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), teks, dan nombor dalam nama fail gambar.
-2. Salin satu `<li>` dalam `<ul class="tiles">` di bahagian atas.
+1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), `data-tags` (kata carian), teks, link dan nombor dalam nama fail gambar.
+2. Tambah satu baris warna di bahagian atas `style.css`.
 3. Jalankan workflow di atas supaya gambar dimuat turun.
 
 `data-thumb="2"` menjadikan gambar kedua di page Roblox sebagai gambar utama.

@@ -4,14 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>rojiee: Roblox games</title>
-<meta name="description" content="The full Roblox games built and published by rojiee.">
+<meta name="description" content="Find and play every Roblox game by rojiee: horror, tycoon, quiz and avatar games.">
 <meta name="theme-color" content="#000000">
 <meta property="og:title" content="rojiee: Roblox games">
-<meta property="og:description" content="The full Roblox games built and published by rojiee.">
+<meta property="og:description" content="Find and play every Roblox game by rojiee.">
 <link rel="canonical" href="https://rojiee.pages.dev/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://rojiee.pages.dev/assets/game-90269872735566.png">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M0 0h16v16H0z'/%3E%3Cpath fill='%23ffc800' d='M3 3h10v4H7v6H3z'/%3E%3C/svg%3E">
+<meta property="og:url" content="https://rojiee.pages.dev/">
+<meta property="og:image" content="https://rojiee.pages.dev/assets/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/avatar.webp">
+<link rel="apple-touch-icon" href="assets/avatar.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@300;400;600&display=swap">
@@ -19,110 +24,105 @@
 <script defer src="script.js"></script>
 </head>
 <body>
-<a class="skip" href="#one-more-shift">Skip to the games</a>
-
-<header class="intro" id="top">
-<img class="scene" src="assets/game-115394326437336.png" alt="">
-<div class="bar">
-<p>Roblox developer</p>
-<nav aria-label="Page"><a href="#games">Games</a><a href="#contact">Contact</a></nav>
-</div>
+<header id="top">
+<div class="me">
+<img src="assets/avatar.webp" width="180" height="180" alt="">
+<div>
 <h1>rojiee</h1>
-<p class="lede">I make full games on Roblox, from horror to food stalls to quiz duels. These are the ones I have published.</p>
-<ul class="tiles" aria-label="Games">
-<li><a href="#one-more-shift"><img src="assets/game-115394326437336.png" width="768" height="432" alt=""><span class="name">One More Shift</span><span class="genre">Horror</span></a></li>
-<li><a href="#warung-kita"><img src="assets/game-90269872735566.png" width="768" height="432" alt=""><span class="name">Warung Kita</span><span class="genre">Tycoon</span></a></li>
-<li><a href="#malay-quiz-duels"><img src="assets/game-80281242431775.png" width="768" height="432" alt=""><span class="name">Malay Quiz Duels</span><span class="genre">Quiz</span></a></li>
-<li><a href="#outfit-editor"><img src="assets/game-104889358353251.png" width="768" height="432" alt=""><span class="name">Outfit Editor</span><span class="genre">Avatar</span></a></li>
+<p>Roblox games I made. Pick one and play.</p>
+</div>
+</div>
+<ul class="social">
+<li><a href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener">Roblox</a></li>
+<li><a href="https://x.com/r0jiie_" target="_blank" rel="noopener noreferrer">X</a></li>
+<li><button type="button" data-copy="rojiee">Discord</button></li>
 </ul>
+<p class="status" role="status"></p>
 </header>
 
-<main id="games">
+<main>
+<form class="search" role="search" hidden>
+<label for="find">Find a game</label>
+<input id="find" type="search" placeholder="Try horror, masak or quiz" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">
+</form>
+
 <!-- Name, player count and pictures are refreshed from Roblox by scripts/update-games.mjs -->
-<article class="game shift" id="one-more-shift" data-place="115394326437336">
+<div class="catalog">
+<article class="game shift" id="one-more-shift" data-place="115394326437336" data-tags="horror seram hantu scary night malam shift kerja petrol station minyak">
+<a class="cover" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lead" src="assets/game-115394326437336.webp" width="768" height="432" alt=""></a>
+<div class="info">
 <h2>One More Shift</h2>
-<div class="art">
-<img class="lead" src="assets/game-115394326437336.png" width="768" height="432" alt="One More Shift key art">
-<!--shots-->
-<div class="shots">
-<a href="assets/game-115394326437336.png" aria-current="true"><img src="assets/game-115394326437336.png" loading="lazy" alt="One More Shift, picture 1"></a>
-<a href="assets/game-115394326437336-2.png"><img src="assets/game-115394326437336-2.png" loading="lazy" alt="One More Shift, picture 2"></a>
-<a href="assets/game-115394326437336-3.png"><img src="assets/game-115394326437336-3.png" loading="lazy" alt="One More Shift, picture 3"></a>
-</div>
-<!--/shots-->
-</div>
-<div class="about">
+<p class="facts"><span>Horror</span></p>
+<p>Work the night shift at a petrol station, where not everything looks human.</p>
+<a class="play" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener">Play One More Shift</a>
+<details>
+<summary>About this game</summary>
 <p>A horror game set on the night shift at a petrol station, where not everything standing under the forecourt lights looks human.</p>
-<dl>
-<div><dt>Genre</dt><dd>Horror</dd></div>
-</dl>
-<a class="button" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener">Play One More Shift</a>
-</div>
-</article>
-
-<article class="game warung" id="warung-kita" data-place="90269872735566" data-thumb="2">
-<h2>Warung Kita</h2>
-<div class="art">
-<img class="lead" src="assets/game-90269872735566.png" width="768" height="432" loading="lazy" alt="Warung Kita key art">
 <!--shots-->
 <div class="shots">
-<a href="assets/game-90269872735566.png" aria-current="true"><img src="assets/game-90269872735566.png" loading="lazy" alt="Warung Kita, picture 1"></a>
-<a href="assets/game-90269872735566-2.png"><img src="assets/game-90269872735566-2.png" loading="lazy" alt="Warung Kita, picture 2"></a>
-<a href="assets/game-90269872735566-3.png"><img src="assets/game-90269872735566-3.png" loading="lazy" alt="Warung Kita, picture 3"></a>
+<a href="assets/game-115394326437336.webp" aria-current="true"><img src="assets/game-115394326437336.webp" loading="lazy" alt="One More Shift, picture 1"></a>
+<a href="assets/game-115394326437336-2.webp"><img src="assets/game-115394326437336-2.webp" loading="lazy" alt="One More Shift, picture 2"></a>
+<a href="assets/game-115394326437336-3.webp"><img src="assets/game-115394326437336-3.webp" loading="lazy" alt="One More Shift, picture 3"></a>
 </div>
 <!--/shots-->
+</details>
 </div>
-<div class="about">
+</article>
+
+<article class="game warung" id="warung-kita" data-place="90269872735566" data-thumb="2" data-tags="tycoon restaurant restoran cooking masak makanan food kedai gerai nasi lemak cendol roti canai malaysia">
+<a class="cover" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lead" src="assets/game-90269872735566.webp" width="768" height="432" alt=""></a>
+<div class="info">
+<h2>Warung Kita</h2>
+<p class="facts"><span>Tycoon</span><span>Up to <span data-players="">6</span> players</span></p>
+<p>Cook Malaysian food by hand and grow your stall into a restaurant.</p>
+<a class="play" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener">Play Warung Kita</a>
+<details>
+<summary>About this game</summary>
 <p>Open your own Malaysian food stall and cook everything by hand: shave the ice for cendol, wrap nasi lemak in banana leaf, stretch the dough for roti canai. Start with one table, then hire staff and grow it into a full restaurant.</p>
-<dl>
-<div><dt>Genre</dt><dd>Tycoon</dd></div>
-<div><dt>Players</dt><dd>Up to <span data-players="">6</span></dd></div>
-</dl>
-<a class="button" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener">Play Warung Kita</a>
+<!--shots-->
+<div class="shots">
+<a href="assets/game-90269872735566.webp" aria-current="true"><img src="assets/game-90269872735566.webp" loading="lazy" alt="Warung Kita, picture 1"></a>
+<a href="assets/game-90269872735566-2.webp"><img src="assets/game-90269872735566-2.webp" loading="lazy" alt="Warung Kita, picture 2"></a>
+<a href="assets/game-90269872735566-3.webp"><img src="assets/game-90269872735566-3.webp" loading="lazy" alt="Warung Kita, picture 3"></a>
+</div>
+<!--/shots-->
+</details>
 </div>
 </article>
 
-<article class="game quiz" id="malay-quiz-duels" data-place="80281242431775">
+<article class="game quiz" id="malay-quiz-duels" data-place="80281242431775" data-tags="quiz kuiz soalan trivia melayu malaysia lawan duel 1v1 questions">
+<a class="cover" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lead" src="assets/game-80281242431775.webp" width="768" height="432" alt="" loading="lazy"></a>
+<div class="info">
 <h2>Malay Quiz Duels</h2>
-<div class="art">
-<img class="lead" src="assets/game-80281242431775.png" width="768" height="432" loading="lazy" alt="Malay Quiz Duels key art">
-<!--shots--><!--/shots-->
-</div>
-<div class="about">
+<p class="facts"><span>Quiz</span><span>Up to <span data-players="">12</span> players</span></p>
+<p>Answer faster than the player across from you, or get punched.</p>
+<a class="play" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener">Play Malay Quiz Duels</a>
+<details>
+<summary>About this game</summary>
 <p>Sit down at a table, answer faster than the player across from you, and punch whoever gets it wrong. There are over 1,000 questions in Bahasa Melayu, from food and culture to sports and space.</p>
-<dl>
-<div><dt>Genre</dt><dd>Quiz</dd></div>
-<div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
-</dl>
-<a class="button" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener">Play Malay Quiz Duels</a>
+<!--shots--><!--/shots-->
+</details>
 </div>
 </article>
 
-<article class="game outfit" id="outfit-editor" data-place="104889358353251">
+<article class="game outfit" id="outfit-editor" data-place="104889358353251" data-tags="avatar baju pakaian fashion clothes fesyen rambut hair dress up skin">
+<a class="cover" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img class="lead" src="assets/game-104889358353251.webp" width="768" height="432" alt="" loading="lazy"></a>
+<div class="info">
 <h2>Outfit Editor</h2>
-<div class="art">
-<img class="lead" src="assets/game-104889358353251.png" width="768" height="432" loading="lazy" alt="Outfit Editor key art">
-<!--shots--><!--/shots-->
-</div>
-<div class="about">
+<p class="facts"><span>Avatar</span><span>Up to <span data-players="">12</span> players</span></p>
+<p>Mix outfits, accessories and hair, and try them on.</p>
+<a class="play" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener">Play Outfit Editor</a>
+<details>
+<summary>About this game</summary>
 <p>Build a Roblox avatar from the ground up. Mix outfits, accessories and hairstyles, find new pieces, and try them on before you settle on a look.</p>
-<dl>
-<div><dt>Genre</dt><dd>Avatar</dd></div>
-<div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
-</dl>
-<a class="button" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener">Play Outfit Editor</a>
+<!--shots--><!--/shots-->
+</details>
 </div>
 </article>
+</div>
+<div class="none" hidden><p></p><button type="button">Show all games</button></div>
 </main>
 
-<footer id="contact">
-<h2>Find me</h2>
-<ul>
-<li><a href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener"><b>Roblox</b><span>See my profile</span></a></li>
-<li><a href="https://x.com/r0jiie_" target="_blank" rel="noopener noreferrer"><b>X</b><span>@r0jiie_</span></a></li>
-<li><button type="button" data-copy="rojiee"><b>Discord</b><span>Copy my name</span></button></li>
-</ul>
-<div class="end"><p class="status" role="status"></p><a href="#top">Back to top</a></div>
-</footer>
+<footer><a href="#top">Back to top</a></footer>
 </body>
 </html>
