@@ -1,49 +1,18 @@
-# Roblox Developer Portfolio
+# rojiee.github.io
 
-Laman portfolio statik (HTML + CSS + JS), tema hitam-putih gaya editorial dengan
-tekstur "film grain", tipografi lebar dan garis aksen menegak bagi setiap projek.
+Showcase game Roblox oleh rojiee: https://rojiee.github.io
 
-## Fail
+## Auto-update
 
-| Fail | Fungsi |
-|---|---|
-| `index.html` | Semua kandungan: nama, about, pengalaman, skill, projek game, kod, contact |
-| `style.css` | Rupa laman. Tukar warna di bahagian `:root` paling atas |
-| `script.js` | Animasi scroll, kiraan statistik, video YouTube, placeholder gambar |
-| `assets/` | Letak gambar anda di sini (senarai nama fail dalam `assets/README.txt`) |
+Setiap 6 jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain dan gambar dari Roblox, kemudian commit kalau ada perubahan. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
 
-## Cara ubah kandungan
+Penerangan dan genre setiap game ditulis sendiri dalam `index.html`.
 
-1. Buka `index.html`, cari `YOUR NAME`, `Your Name`, `you@example.com`, `0000000` dan tukar.
-2. Setiap game ialah satu blok `<section class="chapter">`. Salin blok itu untuk tambah game.
-   Warna garis aksen ditukar di `style="--accent:#ff6a13"`.
-3. Nombor statistik ditukar di atribut `data-count="25"`.
-4. Video: tukar `data-video="VIDEO_ID"` kepada ID YouTube (bahagian selepas `v=`).
-5. Logo: ubah `<symbol id="logo-mark">` dalam `index.html` atau ganti dengan logo anda sendiri.
+## Tambah game
 
-## Deploy ke GitHub Pages
+1. Salin satu blok `<article class="game ...">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), teks, dan nombor dalam nama fail gambar.
+2. Tambah satu pautan dalam `<nav class="lineup">` di bahagian atas.
+3. Tambah satu baris warna di bahagian atas `style.css`.
+4. Jalankan workflow di atas supaya gambar dimuat turun.
 
-1. Log masuk ke github.com → **New repository**.
-   - Untuk URL `https://USERNAME.github.io/`, namakan repo **`USERNAME.github.io`**.
-   - Atau nama lain (cth `portfolio`) → URL jadi `https://USERNAME.github.io/portfolio/`.
-2. Upload fail: dalam repo, klik **Add file → Upload files**, seret `index.html`, `style.css`,
-   `script.js` dan folder `assets`, kemudian **Commit changes**.
-
-   Atau guna Git:
-   ```powershell
-   git init
-   git add .
-   git commit -m "Portfolio pertama"
-   git branch -M main
-   git remote add origin https://github.com/USERNAME/USERNAME.github.io.git
-   git push -u origin main
-   ```
-3. Pergi ke **Settings → Pages** → *Source*: **Deploy from a branch** → Branch **main** / **(root)** → **Save**.
-4. Tunggu 1–2 minit, laman akan hidup di URL yang dipaparkan.
-
-## Pratonton di komputer
-
-```powershell
-python -m http.server 5520
-```
-Kemudian buka http://localhost:5520
+`data-thumb="2"` menjadikan gambar kedua di page Roblox sebagai gambar utama.

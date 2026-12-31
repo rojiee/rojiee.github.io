@@ -1,198 +1,125 @@
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<title>rojiee — Roblox Luau Programmer</title>
-<meta content="#090909" name="theme-color"/>
-<meta content="rojiee — Roblox Luau programmer. Open for scripting commissions." name="description"/>
-<link href="style.css" rel="stylesheet"/>
-<script defer="" src="script.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>rojiee: Roblox games</title>
+<meta name="description" content="The full Roblox games built and published by rojiee.">
+<meta name="theme-color" content="#ffffff">
+<meta property="og:title" content="rojiee: Roblox games">
+<meta property="og:description" content="The full Roblox games built and published by rojiee.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://rojiee.github.io/assets/game-90269872735566.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%233a0d12' d='M0 0h4v16H0z'/%3E%3Cpath fill='%231d5529' d='M4 0h4v16H4z'/%3E%3Cpath fill='%231560b8' d='M8 0h4v16H8z'/%3E%3Cpath fill='%23ffc93c' d='M12 0h4v16h-4z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Hanken+Grotesk:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+<script defer src="script.js"></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="nav">
-<div class="shell nav-inner">
-<a class="wordmark" href="#top">rojiee.</a>
+<body>
+<a class="skip" href="#one-more-shift">Skip to the games</a>
+
+<header class="intro" id="top">
+<div class="intro-text">
+<h1>rojiee makes Roblox games</h1>
+<p>Full projects, built and published. Pick one to take a look.</p>
 </div>
+<nav class="lineup" aria-label="Games">
+<a class="shift" href="#one-more-shift"><img src="assets/game-115394326437336.png" alt=""><span>One More Shift</span></a>
+<a class="warung" href="#warung-kita"><img src="assets/game-90269872735566.png" alt=""><span>Warung Kita</span></a>
+<a class="quiz" href="#malay-quiz-duels"><img src="assets/game-80281242431775.png" alt=""><span>Malay Quiz Duels</span></a>
+<a class="outfit" href="#outfit-editor"><img src="assets/game-104889358353251.png" alt=""><span>Outfit Editor</span></a>
+</nav>
 </header>
-<main class="shell" id="main">
-<section aria-labelledby="hero-title" class="hero" id="intro">
-<div class="hero-content scroll-reveal">
 
-<h1 id="hero-title">Roblox Luau<br class="desktop-break"/> Programmer.</h1>
-<p>
-          Open for scripting commissions — gameplay systems, UI and full game loops.
-          Clean, modular and secure code, built to be easy for your team to work with.
-        </p>
+<main>
+<!-- Name, player count and pictures are refreshed from Roblox by scripts/update-games.mjs -->
+<article class="game shift" id="one-more-shift" data-place="115394326437336">
+<h2>One More Shift</h2>
+<div class="art">
+<img class="lead" src="assets/game-115394326437336.png" width="768" height="432" alt="One More Shift key art">
+<!--shots-->
+<div class="shots">
+<a href="assets/game-115394326437336.png" aria-current="true"><img src="assets/game-115394326437336.png" loading="lazy" alt="One More Shift, picture 1"></a>
+<a href="assets/game-115394326437336-2.png"><img src="assets/game-115394326437336-2.png" loading="lazy" alt="One More Shift, picture 2"></a>
+<a href="assets/game-115394326437336-3.png"><img src="assets/game-115394326437336-3.png" loading="lazy" alt="One More Shift, picture 3"></a>
 </div>
-</section>
-<section class="section projects-only" id="projects">
-<div class="project-grid">
-<article class="project scroll-reveal" data-category="gameplay">
-<div class="media" data-video="assets/project1.mp4" data-youtube="">
-<img alt="Combat System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/crown.png"/>
-<button aria-label="Play Combat System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
+<!--/shots-->
 </div>
-<div class="project-title"><h3>Combat System</h3></div>
-<p class="tech">Hitboxes, state machines &amp; replication</p>
-<ul class="ticks">
-<li>Light / heavy attacks, block and combo chains</li>
-<li>Server-side hit validation</li>
-<li>Stun, knockback and ragdoll states</li>
-</ul>
+<div class="about">
+<p>A horror game set on the night shift at a petrol station, where not everything standing under the forecourt lights looks human.</p>
+<dl>
+<div><dt>Genre</dt><dd>Horror</dd></div>
+</dl>
+<a class="play" href="https://www.roblox.com/games/115394326437336/One-More-Shift" target="_blank" rel="noopener">Play One More Shift</a>
+</div>
 </article>
-<article class="project scroll-reveal" data-category="interface">
-<div class="media" data-video="assets/project2.mp4" data-youtube="">
-<img alt="Inventory System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/box.png"/>
-<button aria-label="Play Inventory System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
-</div>
-<div class="project-title"><h3>Inventory System</h3></div>
-<p class="tech">UI, data saving &amp; tables</p>
-<ul class="ticks">
-<li>Drag-and-drop slots with stacking</li>
-<li>Saved with DataStore / ProfileStore</li>
-<li>Equip and hotbar support</li>
-</ul>
-</article>
-<article class="project scroll-reveal" data-category="gameplay">
-<div class="media" data-video="assets/project3.mp4" data-youtube="">
-<img alt="Placement System placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/goggles.png"/>
-<button aria-label="Play Placement System demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
-</div>
-<div class="project-title"><h3>Placement System</h3></div>
-<p class="tech">CFrame math &amp; networking</p>
-<ul class="ticks">
-<li>Grid snapping and rotation</li>
-<li>Client-side preview, server-side checks</li>
-<li>Modular, easy-to-extend code</li>
-</ul>
-</article>
-<article class="project scroll-reveal" data-category="interface">
-<div class="media" data-video="assets/project4.mp4" data-youtube="">
-<img alt="Shop and UI placeholder" class="placeholder" loading="lazy" src="assets/portfolio-ui/headphones.png"/>
-<button aria-label="Play Shop and UI demonstration" class="play-demo" hidden="" type="button"><span aria-hidden="true">▶</span> Play demo</button>
-</div>
-<div class="project-title"><h3>Shop &amp; UI</h3></div>
-<p class="tech">Interfaces, tweens &amp; monetisation</p>
-<ul class="ticks">
-<li>Shop with currencies and gamepasses</li>
-<li>Smooth tweened menus and transitions</li>
-<li>Scales on mobile, PC and console</li>
-</ul>
-</article>
-</div>
-</section>
-<section class="section about" id="about">
-<div class="about-content scroll-reveal">
-<p class="eyebrow">About</p>
-<h2>Clean code.<br/>Intentional systems.</h2>
-<p>
-          I'm rojiee, a Roblox developer who mostly enjoys building standalone systems —
-          but I can develop full games as well. I care about code that is clean,
-          organised and easy to hand over, so your team can keep working on it after I'm done.
-        </p>
 
+<article class="game warung" id="warung-kita" data-place="90269872735566" data-thumb="2">
+<h2>Warung Kita</h2>
+<div class="art">
+<img class="lead" src="assets/game-90269872735566.png" width="768" height="432" loading="lazy" alt="Warung Kita key art">
+<!--shots-->
+<div class="shots">
+<a href="assets/game-90269872735566.png" aria-current="true"><img src="assets/game-90269872735566.png" loading="lazy" alt="Warung Kita, picture 1"></a>
+<a href="assets/game-90269872735566-2.png"><img src="assets/game-90269872735566-2.png" loading="lazy" alt="Warung Kita, picture 2"></a>
+<a href="assets/game-90269872735566-3.png"><img src="assets/game-90269872735566-3.png" loading="lazy" alt="Warung Kita, picture 3"></a>
+</div>
+<!--/shots-->
+</div>
+<div class="about">
+<p>Open your own Malaysian food stall and cook everything by hand: shave the ice for cendol, wrap nasi lemak in banana leaf, stretch the dough for roti canai. Start with one table, then hire staff and grow it into a full restaurant.</p>
+<dl>
+<div><dt>Genre</dt><dd>Tycoon</dd></div>
+<div><dt>Players</dt><dd>Up to <span data-players="">6</span></dd></div>
+</dl>
+<a class="play" href="https://www.roblox.com/games/90269872735566/Warung-Kita" target="_blank" rel="noopener">Play Warung Kita</a>
+</div>
+</article>
 
+<article class="game quiz" id="malay-quiz-duels" data-place="80281242431775">
+<h2>Malay Quiz Duels</h2>
+<div class="art">
+<img class="lead" src="assets/game-80281242431775.png" width="768" height="432" loading="lazy" alt="Malay Quiz Duels key art">
+<!--shots--><!--/shots-->
 </div>
-</section>
-<section class="section" id="games">
-<article class="game scroll-reveal" data-place="115394326437336">
-<div class="game-media">
-<img alt="" class="placeholder" loading="lazy" src="assets/portfolio-ui/head.png"/>
-<img alt="One More Shift: a pale figure stands outside a petrol station at night" class="real-game" loading="lazy" src="assets/game-115394326437336.png"/>
-</div>
-<div>
-<p class="eyebrow">Horror</p>
-<h3>One More Shift</h3>
-<p class="tech">Night shift at a petrol station</p>
-<ul class="ticks">
-<li>Lonely petrol station setting after dark</li>
-<li>Unsettling characters under the forecourt lights</li>
-</ul>
-<a aria-label="Play One More Shift on Roblox" class="btn ghost game-link" href="https://www.roblox.com/games/115394326437336/One-More-Shift" rel="noopener" target="_blank">Play on Roblox ↗</a>
+<div class="about">
+<p>Sit down at a table, answer faster than the player across from you, and punch whoever gets it wrong. There are over 1,000 questions in Bahasa Melayu, from food and culture to sports and space.</p>
+<dl>
+<div><dt>Genre</dt><dd>Quiz</dd></div>
+<div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
+</dl>
+<a class="play" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" target="_blank" rel="noopener">Play Malay Quiz Duels</a>
 </div>
 </article>
-<article class="game scroll-reveal" data-place="90269872735566" data-thumb="2">
-<div class="game-media">
-<img alt="" class="placeholder" loading="lazy" src="assets/portfolio-ui/head.png"/>
-<img alt="Warung Kita: cendol, roti canai and nasi lemak served on a wooden table" class="real-game" loading="lazy" src="assets/game-90269872735566.png"/>
-</div>
-<div>
-<p class="eyebrow">Tycoon</p>
-<h3>Warung Kita</h3>
-<p class="tech">Malaysian food stall, up to <span data-players="">6</span> players</p>
-<ul class="ticks">
-<li>Hands-on cooking for cendol, nasi lemak and roti canai</li>
-<li>Grow from a small stall into a full restaurant</li>
-<li>Hire waiters and cooks, or run it with friends</li>
-</ul>
-<a aria-label="Play Warung Kita on Roblox" class="btn ghost game-link" href="https://www.roblox.com/games/90269872735566/Warung-Kita" rel="noopener" target="_blank">Play on Roblox ↗</a>
-</div>
-</article>
-<article class="game scroll-reveal" data-place="80281242431775">
-<div class="game-media">
-<img alt="" class="placeholder" loading="lazy" src="assets/portfolio-ui/head.png"/>
-<img alt="Malay Quiz Duels: two players choose between Pahang and Sarawak" class="real-game" loading="lazy" src="assets/game-80281242431775.png"/>
-</div>
-<div>
-<p class="eyebrow">Quiz / PvP</p>
-<h3>Malay Quiz Duels</h3>
-<p class="tech">Multiplayer trivia, up to <span data-players="">12</span> players</p>
-<ul class="ticks">
-<li>Sit at a table and duel other players</li>
-<li>Answer wrong and you get punched</li>
-<li>Over 1,000 questions in Bahasa Melayu</li>
-</ul>
-<a aria-label="Play Malay Quiz Duels on Roblox" class="btn ghost game-link" href="https://www.roblox.com/games/80281242431775/Malay-Quiz-Duels" rel="noopener" target="_blank">Play on Roblox ↗</a>
-</div>
-</article>
-<article class="game scroll-reveal" data-place="104889358353251">
-<div class="game-media">
-<img alt="" class="placeholder" loading="lazy" src="assets/portfolio-ui/head.png"/>
-<img alt="Outfit Editor: a plain avatar before and a fully styled avatar after" class="real-game" loading="lazy" src="assets/game-104889358353251.png"/>
-</div>
-<div>
-<p class="eyebrow">Avatar</p>
-<h3>Outfit Editor</h3>
-<p class="tech">Avatar customisation</p>
-<ul class="ticks">
-<li>Mix and match outfits, accessories and hairstyles</li>
-<li>Discover new styles and try items on</li>
-</ul>
-<a aria-label="Play Outfit Editor on Roblox" class="btn ghost game-link" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" rel="noopener" target="_blank">Play on Roblox ↗</a>
-</div>
-</article>
-</section>
-<section class="section" id="reviews">
-<div class="vouches">
-<img alt="Client review 1" class="scroll-reveal" loading="lazy" src="assets/vouch1.png"/>
-<img alt="Client review 2" class="scroll-reveal" loading="lazy" src="assets/vouch2.png"/>
-<img alt="Client review 3" class="scroll-reveal" loading="lazy" src="assets/vouch3.png"/>
-<img alt="Client review 4" class="scroll-reveal" loading="lazy" src="assets/vouch4.png"/>
-<img alt="Client review 5" class="scroll-reveal" loading="lazy" src="assets/vouch5.png"/>
-<img alt="Client review 6" class="scroll-reveal" loading="lazy" src="assets/vouch6.png"/>
-</div>
-</section>
 
-<section aria-label="Contact links" class="section contact contact-icons-only" id="contact">
-<div class="icon-contact-grid scroll-reveal">
-<button aria-label="Copy Discord username" class="icon-only-link" data-copy="rojiee" type="button">
-<img alt="" class="social-icon large" src="assets/portfolio-ui/discord.png"/>
-</button>
-<a aria-label="Roblox profile" class="icon-only-link" href="https://www.roblox.com/users/3152386641/profile" rel="noopener" target="_blank">
-<img alt="" class="social-icon large" src="assets/portfolio-ui/roblox.png"/>
-</a>
-<a aria-label="Twitter / X profile" class="icon-only-link" href="https://x.com/r0jiie_" rel="noopener noreferrer" target="_blank">
-<img alt="" class="social-icon large" src="assets/portfolio-ui/twitter.png"/>
-</a>
+<article class="game outfit" id="outfit-editor" data-place="104889358353251">
+<h2>Outfit Editor</h2>
+<div class="art">
+<img class="lead" src="assets/game-104889358353251.png" width="768" height="432" loading="lazy" alt="Outfit Editor key art">
+<!--shots--><!--/shots-->
 </div>
-</section>
+<div class="about">
+<p>Build a Roblox avatar from the ground up. Mix outfits, accessories and hairstyles, find new pieces, and try them on before you settle on a look.</p>
+<dl>
+<div><dt>Genre</dt><dd>Avatar</dd></div>
+<div><dt>Players</dt><dd>Up to <span data-players="">12</span></dd></div>
+</dl>
+<a class="play" href="https://www.roblox.com/games/104889358353251/Outfit-Editor" target="_blank" rel="noopener">Play Outfit Editor</a>
+</div>
+</article>
 </main>
-<footer class="shell footer minimal-footer">
-<a class="wordmark" href="#top">rojiee<span>.</span></a>
-<p class="copyright">© <span id="year">2026</span> rojiee. All rights reserved.</p></footer>
-<div aria-live="polite" id="toast" role="status"></div>
+
+<footer>
+<p class="sign">rojiee</p>
+<ul>
+<li><a href="https://www.roblox.com/users/3152386641/profile" target="_blank" rel="noopener">Roblox profile</a></li>
+<li><a href="https://x.com/r0jiie_" target="_blank" rel="noopener noreferrer">X</a></li>
+<li><button type="button" data-copy="rojiee">Copy Discord name</button></li>
+<li><a href="#top">Back to top</a></li>
+</ul>
+<p class="status" role="status"></p>
+</footer>
 </body>
 </html>
