@@ -1,8 +1,16 @@
-// Visitors who ask for less motion or less data get the still picture.
+// Background video. Cloudflare Pages does not serve byte ranges, which iPhones need to play a video,
+// so it is downloaded whole and played from memory. Until then, or if anything fails, the still picture shows.
+// Visitors who ask for less motion or less data keep the still picture.
 const video = document.querySelector('.backdrop video');
-if (matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData) {
-  video.querySelectorAll('source').forEach(source => source.remove());
-  video.load();
+async function playBackdrop() {
+  const name = matchMedia('(max-aspect-ratio: 3/4)').matches ? 'background-mobile' : 'background';
+  const response = await fetch(`assets/${name}.mp4`);
+  if (!response.ok) return;
+  video.src = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: 'video/mp4' }));
+  await video.play();
+}
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData) {
+  playBackdrop().catch(() => {});
 }
 
 // Small pictures swap the large one. Without JavaScript they open the picture itself.
