@@ -13,6 +13,32 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connec
   playBackdrop().catch(() => {});
 }
 
+// Live numbers from functions/stats.js, once a minute while the page is open. If that fails, the saved numbers stay.
+const short = new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 });
+async function showStats() {
+  if (document.hidden) return;
+  const response = await fetch('/stats');
+  if (!response.ok) return;
+  const games = await response.json();
+  // A total is shown only when every game answered, so it never drops because one is missing.
+  const all = Object.values(games);
+  if (all.length === document.querySelectorAll('[data-place]').length) {
+    for (const name of ['visits', 'playing']) {
+      document.querySelector(`[data-total="${name}"]`).textContent = short.format(all.reduce((sum, stats) => sum + stats[name], 0));
+    }
+  }
+  for (const [place, stats] of Object.entries(games)) {
+    for (const [name, value] of Object.entries(stats)) {
+      const cell = document.querySelector(`[data-place="${place}"] [data-stat="${name}"]`);
+      if (cell) cell.textContent = short.format(value);
+    }
+  }
+}
+const refreshStats = () => showStats().catch(() => {});
+refreshStats();
+setInterval(refreshStats, 60000);
+document.addEventListener('visibilitychange', refreshStats);
+
 // Small pictures swap the large one. Without JavaScript they open the picture itself.
 document.querySelectorAll('.shots').forEach(shots => {
   const lead = shots.closest('.game').querySelector('.lead');
