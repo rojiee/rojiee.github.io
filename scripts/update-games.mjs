@@ -1,10 +1,11 @@
-// Updates index.html from Roblox: game names, max players and pictures.
+// Updates index.html from Roblox: game names, max players, pictures and the profile picture.
 // A game takes part when its <article> has data-place="PLACE_ID".
 // data-thumb="2" makes the second picture on the Roblox page the main one (default: first).
 // Run: node scripts/update-games.mjs            (add --dry-run to change nothing)
 import { readFile, writeFile, readdir, rm } from 'node:fs/promises';
 
 const MAX_PICTURES = 4;
+const USER = 3152386641;
 const root = new URL('../', import.meta.url);
 const page = new URL('index.html', root);
 const dryRun = process.argv.includes('--dry-run');
@@ -20,17 +21,17 @@ const getJson = async url => (await get(url)).json();
 
 async function savePictures(place, pictures) {
   const files = await Promise.all(pictures.map(async p => Buffer.from(await (await get(p.imageUrl)).arrayBuffer())));
-  const names = files.map((_, i) => `game-${place}${i ? `-${i + 1}` : ''}.png`);
+  const names = files.map((_, i) => `game-${place}${i ? `-${i + 1}` : ''}.webp`);
   await Promise.all(files.map((data, i) => writeFile(new URL(`assets/${names[i]}`, root), data)));
   for (const file of await readdir(new URL('assets/', root))) {
-    if (file.startsWith(`game-${place}-`) && !names.includes(file)) await rm(new URL(`assets/${file}`, root));
+    if (/^game-(\d+)[-.]/.exec(file)?.[1] === place && !names.includes(file)) await rm(new URL(`assets/${file}`, root));
   }
 }
 
 function gallery(place, name, count) {
   if (count < 2) return '';
   const links = Array.from({ length: count }, (_, i) => {
-    const file = `assets/game-${place}${i ? `-${i + 1}` : ''}.png`;
+    const file = `assets/game-${place}${i ? `-${i + 1}` : ''}.webp`;
     return `<a href="${file}"${i ? '' : ' aria-current="true"'}><img src="${file}" loading="lazy" alt="${name}, picture ${i + 1}"></a>`;
   });
   return `\n<div class="shots">\n${links.join('\n')}\n</div>\n`;
@@ -42,7 +43,7 @@ async function check(card, place) {
   if (!universeId) throw new Error('no such place');
   const [games, thumbs] = await Promise.all([
     getJson(`https://games.roblox.com/v1/games?universeIds=${universeId}`),
-    getJson(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=10&defaults=true&size=768x432&format=Png`),
+    getJson(`https://thumbnails.roblox.com/v1/games/multiget/thumbnails?universeIds=${universeId}&countPerUniverse=10&defaults=true&size=768x432&format=Webp`),
   ]);
 
   const oldName = card.match(/<h2>(.*?)<\/h2>/)[1];
@@ -70,8 +71,17 @@ async function check(card, place) {
   return { card, updated, oldName, name };
 }
 
+// The profile picture beside the name at the top of the page.
+async function saveAvatar() {
+  const { data } = await getJson(`https://thumbnails.roblox.com/v1/users/avatar-headshot?userIds=${USER}&size=180x180&format=Webp`);
+  if (data?.[0]?.state !== 'Completed') return console.log('avatar: not ready, keeping current one');
+  const picture = Buffer.from(await (await get(data[0].imageUrl)).arrayBuffer());
+  if (!dryRun) await writeFile(new URL('assets/avatar.webp', root), picture);
+}
+
 const before = await readFile(page, 'utf8');
 const cards = [...before.matchAll(/<article [^>]*data-place="(\d+)"[^>]*>[\s\S]*?<\/article>/g)];
+await saveAvatar().catch(error => console.log(`avatar: skipped, ${error.message}`));
 const results = await Promise.allSettled(cards.map(([card, place]) => check(card, place)));
 
 let html = before;
@@ -79,7 +89,7 @@ for (const [i, result] of results.entries()) {
   if (result.status === 'rejected') console.log(`${cards[i][1]}: skipped, ${result.reason.message}`);
   else html = html.replace(result.value.card, () => result.value.updated);
 }
-// Names also appear in the opening line-up, so they are changed across the whole page.
+// Names also appear in links and picture descriptions, so they are changed across the whole page.
 for (const { value } of results) {
   if (value && value.name !== value.oldName) {
     console.log(`name: ${value.oldName} -> ${value.name}`);
