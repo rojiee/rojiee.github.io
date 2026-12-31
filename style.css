@@ -54,6 +54,8 @@ img{max-width:100%;display:block}
 
 
 .game{display:grid;grid-template-columns:1fr 1fr;gap:22px;padding:14px;align-items:center}
+.game + .game{margin-top:16px}
+.game .btn{margin-top:18px}
 .game>div:last-child{padding:14px}
 .game h3{margin-top:8px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 22px;border-radius:12px;border:1px solid var(--line);background:#ececec;color:#111;font-weight:700}
