@@ -2,7 +2,7 @@ name: Update games from Roblox
 
 on:
   schedule:
-    - cron: "23 */6 * * *" # every 6 hours
+    - cron: "23 * * * *" # every hour
   workflow_dispatch: # "Run workflow" button in the Actions tab
 
 permissions:
