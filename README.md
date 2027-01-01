@@ -29,4 +29,4 @@ Game baru yang public di profil Roblox masuk sendiri di bahagian atas, dengan na
 
 ## Latar video
 
-`assets/background.mp4` (desktop) dan `assets/background-mobile.mp4` (telefon), dengan gambar pegun `.jpg` untuk setiap satu. Video asal menegak (1080×1920); versi desktop ialah video yang sama, dipusing 90°.
+`assets/background.mp4` (desktop) dan `assets/background-mobile.mp4` (telefon), dengan gambar pegun `.jpg` untuk setiap satu. Debu dalam video asal malap, jadi ia dicerahkan; versi telefon dipusing 90° dan debunya ditambah supaya nampak pada skrin kecil.

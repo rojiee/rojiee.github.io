@@ -23,9 +23,8 @@ h1, h2 { font-family: var(--display); font-weight: 900; font-stretch: 150%; line
 
 /* Background video at half strength, darker behind the name. The still shows until it plays, or instead of it. */
 .backdrop { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; background: #000; }
-.backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; opacity: .5; background: url(assets/background.jpg) 50% / cover; }
+.backdrop video { display: block; width: 100%; height: 100%; object-fit: cover; background: url(assets/background.jpg) 50% / cover; }
 .backdrop video::-webkit-media-controls-start-playback-button { display: none; }
-.backdrop::after { content: ""; position: absolute; inset: 0; background: linear-gradient(#0009, #0006 30%, #0000 65%); }
 @media (max-aspect-ratio: 3/4) { .backdrop video { background-image: url(assets/background-mobile.jpg); } }
 
 header { display: grid; justify-items: center; padding: 24px 0 20px; text-align: center; }
@@ -75,7 +74,7 @@ details p { padding-bottom: 14px; }
 .shots a[aria-current] { box-shadow: 0 0 0 3px #fff; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
-/* Motion: a card rises into view while its picture opens through halftone dots, like the background.
+/* Motion: a card rises into view while its picture opens through halftone dots.
    script.js adds .wait and .enter; without it the cards simply show. */
 @property --dot { syntax: "<percentage>"; inherits: false; initial-value: 100%; }
 @keyframes rise { from { opacity: 0; transform: translateY(32px); } }
