@@ -1,12 +1,20 @@
-// Updates index.html from Roblox: game names, max players, visits, likes, pictures and the profile picture.
-// A new public game on the profile gets its own card at the top; its text comes from its Roblox description.
+// Updates index.html from Roblox: game names, max players, visits, likes, pictures, preview videos and the profile picture.
+// A new public game on the profile gets its own card; its text comes from its Roblox description.
 // Delete the <!--hook--> or <!--about--> marks around a text to write that text by hand.
+// Cards are ordered by visits, most first.
 // A game takes part when its <article> has data-place="PLACE_ID".
 // data-thumb="2" makes the second picture on the Roblox page the main one (default: first).
 // Run: node scripts/update-games.mjs            (add --dry-run to change nothing)
-import { readFile, writeFile, readdir, rm } from 'node:fs/promises';
+import { readFile, writeFile, readdir, rm, mkdtemp, stat } from 'node:fs/promises';
+import { execFile } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
+const run = promisify(execFile);
 const MAX_PICTURES = 4;
+const VIDEO_SECONDS = 30; // how much of a preview video is kept
 const USER = 3152386641;
 const SKIP = []; // place ids, in quotes, of public games that must not get a card
 const root = new URL('../', import.meta.url);
@@ -31,6 +39,48 @@ async function savePictures(place, pictures) {
   for (const file of await readdir(new URL('assets/', root))) {
     if (/^game-(\d+)[-.]/.exec(file)?.[1] === place && !names.includes(file)) await rm(new URL(`assets/${file}`, root));
   }
+}
+
+// The preview video from the game's Roblox page, made small and silent: assets/video-PLACE.mp4.
+// data-video on the <article> holds its Roblox id, so it is made again only when the video changes.
+async function savePreview(place, video) {
+  const folder = await mkdtemp(join(tmpdir(), 'preview-'));
+  try {
+    const source = join(folder, 'source');
+    const small = join(folder, 'small.mp4');
+    const answer = await fetch(`https://assetdelivery.roblox.com/v1/asset/?id=${video}`, { signal: AbortSignal.timeout(60000) });
+    if (!answer.ok) throw new Error(`${answer.status} for the video`);
+    await writeFile(source, Buffer.from(await answer.arrayBuffer()));
+    const convert = () => run(process.env.FFMPEG ?? 'ffmpeg', ['-v', 'error', '-y', '-t', String(VIDEO_SECONDS), '-i', source, '-an',
+      '-vf', "scale='min(854,iw)':-2,fps=30", '-c:v', 'libx264', '-preset', 'slow', '-crf', '28', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', small]);
+    try {
+      await convert();
+    } catch (error) {
+      if (error.code !== 'ENOENT' || !process.env.GITHUB_ACTIONS) throw error;
+      await run('sudo', ['apt-get', 'update', '-qq']);
+      await run('sudo', ['apt-get', 'install', '-y', '-qq', '--no-install-recommends', 'ffmpeg']);
+      await convert();
+    }
+    if (!(await stat(small)).size) throw new Error('empty video');
+    await writeFile(new URL(`assets/video-${place}.mp4`, root), await readFile(small));
+  } finally {
+    await rm(folder, { recursive: true, force: true });
+  }
+}
+
+async function preview(card, place, universeId) {
+  const { data } = await getJson(`https://games.roblox.com/v2/games/${universeId}/media`);
+  const video = data.find(item => item.assetType === 'GamePreviewVideo' && item.approved && /^\d+$/.test(item.videoId))?.videoId;
+  const current = card.match(/ data-video="(\d+)"/)?.[1];
+  if (String(video) === String(current)) return card;
+  const bare = card.replace(/ data-video="\d+"/, '');
+  if (!video) {
+    if (!dryRun) await rm(new URL(`assets/video-${place}.mp4`, root), { force: true });
+    return bare;
+  }
+  if (!dryRun) await savePreview(place, video);
+  console.log(`${place}: new preview video`);
+  return bare.replace(/ data-place="\d+"/, all => `${all} data-video="${video}"`);
 }
 
 function gallery(place, name, count) {
@@ -132,6 +182,7 @@ async function check(card, place) {
   } else {
     console.log(`${place}: pictures not ready, keeping current ones`);
   }
+  updated = await preview(updated, place, universeId).catch(error => (console.log(`${place}: video skipped, ${error.message}`), updated));
   return { card, updated, oldName, name, complete: pictured && game?.id === universeId, visits: game?.id === universeId ? game.visits : undefined };
 }
 
@@ -175,6 +226,14 @@ for (const { value } of results) {
     console.log(`name: ${value.oldName} -> ${value.name}`);
     html = html.replaceAll(value.oldName, () => value.name);
   }
+}
+// Most visited first. Left as it is unless the visits of every game are known; equal games keep their order.
+const visitsOf = new Map(cards.map(([, place], i) => [place, results[i].value?.visits]));
+const article = /<article [^>]*data-place="(\d+)"[^>]*>[\s\S]*?<\/article>/g;
+const shown = [...html.matchAll(article)];
+if (shown.every(([, place]) => Number.isFinite(visitsOf.get(place)))) {
+  shown.sort((a, b) => visitsOf.get(b[1]) - visitsOf.get(a[1]));
+  html = html.replace(article, () => shown.shift()[0]);
 }
 // Hourly runs skip a change that is only visits and likes, except every 6 hours: the page shows those live anyway,
 // and every commit costs one of Cloudflare's 500 free builds a month.
