@@ -4,9 +4,9 @@ Katalog game Roblox oleh rojiee: https://rojiee.pages.dev
 
 ## Auto-update
 
-Setiap 6 jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain, visits, likes, gambar game dan gambar profil dari Roblox, kemudian commit kalau ada perubahan. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
+Setiap jam, GitHub Actions menjalankan `scripts/update-games.mjs`. Ia mengambil nama game, had pemain, visits, likes, gambar game dan gambar profil dari Roblox, kemudian commit kalau ada perubahan. Perubahan visits dan likes sahaja di-commit setiap 6 jam, sebab laman sudah menunjukkannya secara langsung. Untuk kemas kini segera: tab Actions > Update games from Roblox > Run workflow.
 
-Teks dan genre setiap game ditulis sendiri dalam `index.html`. `assets/preview.jpg` ialah gambar yang keluar bila link dikongsi; ia tidak dikemas kini secara automatik.
+Teks empat game pertama ditulis sendiri dalam `index.html`; teks game lain datang dari description di Roblox. `assets/preview.jpg` ialah gambar yang keluar bila link dikongsi; ia tidak dikemas kini secara automatik.
 
 ## Status langsung
 
@@ -18,10 +18,12 @@ Teks dan genre setiap game ditulis sendiri dalam `index.html`. `assets/preview.j
 
 Tambah nama selepas `#`, contohnya https://rojiee.pages.dev/#warung-kita
 
-## Tambah game
+## Game baru
 
-1. Salin satu blok `<article class="game">` dalam `index.html`. Tukar `id`, `data-place` (nombor dalam link game), teks, link dan nombor dalam nama fail gambar.
-2. Jalankan workflow di atas supaya gambar dimuat turun.
+Game baru yang public di profil Roblox masuk sendiri di bahagian atas, dengan nama, genre, teks dan gambar dari Roblox. Starter place ("rojiee's Place") tidak disertakan.
+
+- Tulis teks sendiri: buang tanda `<!--hook-->` atau `<!--about-->` di sekeliling teks itu, kemudian ubah teksnya.
+- Sembunyikan satu game: tambah nombornya dalam `SKIP` di `scripts/update-games.mjs` dan buang blok `<article>` game itu.
 
 `data-thumb="2"` menjadikan gambar kedua di page Roblox sebagai gambar utama.
 

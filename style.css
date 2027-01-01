@@ -108,12 +108,15 @@ footer a:hover { background: #fff; color: #000; }
   .totals { gap: 14px 48px; margin-bottom: 28px; padding: 26px 24px 20px; }
   .catalog { grid-template-columns: 1fr 1fr; align-items: start; gap: 28px; }
   .info { padding: 24px 24px 10px; }
+  /* Odd number of games: the newest takes the whole first row, so no gap is left at the end */
+  .game:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
   .hook { min-height: 3em; }
   h2 { font-size: clamp(1.2rem, 2.4vw, 1.7rem); }
 }
 @media (min-width: 960px) {
   header { grid-template-columns: 1fr auto; align-items: center; justify-items: start; }
   .social { margin: 0; }
+  .game:first-child:nth-last-child(odd) { display: grid; grid-template-columns: 1.4fr 1fr; align-items: start; }
   .status:not(:empty) { grid-column: 1 / -1; justify-self: end; }
 }
 @media (prefers-reduced-motion: reduce) {
