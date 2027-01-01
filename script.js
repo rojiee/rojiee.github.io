@@ -43,12 +43,12 @@ document.addEventListener('visibilitychange', refreshStats);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 function openPicture(lead) {
   if (calm) return;
-  lead.classList.remove('dots');
+  lead.classList.remove('focus');
   void lead.offsetWidth;
-  lead.classList.add('dots');
+  lead.classList.add('focus');
 }
 document.addEventListener('animationend', event => {
-  if (event.animationName === 'dots') event.target.classList.remove('dots');
+  if (event.animationName === 'focus') event.target.classList.remove('focus');
   if (event.animationName === 'rise') event.target.classList.remove('enter');
 });
 if (!calm) {
