@@ -27,12 +27,24 @@ async function showStats() {
       document.querySelector(`[data-total="${name}"]`).textContent = short.format(all.reduce((sum, stats) => sum + stats[name], 0));
     }
   }
+  sortByVisits(games);
   for (const [place, stats] of Object.entries(games)) {
     for (const [name, value] of Object.entries(stats)) {
       const cell = document.querySelector(`[data-place="${place}"] [data-stat="${name}"]`);
       if (cell) cell.textContent = short.format(value);
     }
   }
+}
+// The saved page is already ordered by visits. If the order has changed since, it is corrected once,
+// and only while the visitor is still at the top, so cards never move under a finger.
+let sorted = false;
+function sortByVisits(games) {
+  if (sorted) return;
+  sorted = true;
+  const cards = [...document.querySelectorAll('.game')];
+  if (scrollY > 40 || location.hash || sheet.open || !cards.every(card => games[card.dataset.place])) return;
+  const order = [...cards].sort((a, b) => games[b.dataset.place].visits - games[a.dataset.place].visits);
+  if (order.some((card, i) => card !== cards[i])) document.querySelector('.catalog').append(...order);
 }
 const refreshStats = () => showStats().catch(() => {});
 refreshStats();
@@ -49,7 +61,7 @@ function openPicture(lead) {
 }
 document.addEventListener('animationend', event => {
   if (event.animationName === 'focus') event.target.classList.remove('focus');
-  if (event.animationName === 'rise') event.target.classList.remove('enter');
+  if (event.animationName === 'settle') event.target.classList.remove('enter');
 });
 if (!calm) {
   const seen = new IntersectionObserver(entries => {
@@ -66,21 +78,85 @@ if (!calm) {
   });
 }
 
-// Small pictures swap the large one. Without JavaScript they open the picture itself.
-document.querySelectorAll('.shots').forEach(shots => {
-  const lead = shots.closest('.game').querySelector('.lead');
-  const links = [...shots.querySelectorAll('a')];
-  links.forEach(link => link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-    event.preventDefault();
-    lead.closest('.game').style.removeProperty('--delay');
-    lead.src = link.href;
-    lead.decode().then(() => openPicture(lead), () => {});
-    links.forEach(other => other.removeAttribute('aria-current'));
-    link.setAttribute('aria-current', 'true');
-    lead.scrollIntoView({ block: 'nearest' });
-  }));
+// "About this game" opens over the page, so the cards never move. Without JavaScript it opens in place.
+const sheet = document.createElement('dialog');
+sheet.className = 'sheet';
+sheet.setAttribute('aria-labelledby', 'sheet-name');
+sheet.innerHTML = `<button class="close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button>
+<div class="scroll"><img class="large" width="768" height="432" alt=""><div class="text"></div></div><div class="bar"></div>`;
+document.body.append(sheet);
+const large = sheet.querySelector('.large');
+
+function openSheet(card) {
+  const name = card.querySelector('h2').cloneNode(true);
+  name.id = 'sheet-name';
+  const about = [...card.querySelector('details').children].filter(part => part.tagName !== 'SUMMARY').map(part => part.cloneNode(true));
+  const shots = about.filter(part => part.matches('.shots'));
+  const text = about.filter(part => !part.matches('.shots'));
+  large.src = card.querySelector('.lead').src;
+  sheet.querySelector('.text').replaceChildren(...shots, name, card.querySelector('.facts').cloneNode(true), ...text);
+  sheet.querySelector('.bar').replaceChildren(card.querySelector('.play').cloneNode(true));
+  sheet.showModal();
+  sheet.querySelector('.scroll').scrollTop = 0;
+}
+document.querySelectorAll('.game summary').forEach(summary => summary.addEventListener('click', event => {
+  if (!sheet.showModal) return;
+  event.preventDefault();
+  openSheet(summary.closest('.game'));
+}));
+sheet.addEventListener('click', event => {
+  if (event.target === sheet || event.target.closest('.close')) return sheet.close();
+  // Small pictures swap the large one
+  const link = event.target.closest('.shots a');
+  if (!link || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  event.preventDefault();
+  large.src = link.href;
+  large.decode().then(() => openPicture(large), () => {});
+  link.parentElement.querySelectorAll('a').forEach(other => other.removeAttribute('aria-current'));
+  link.setAttribute('aria-current', 'true');
 });
+
+// Games with a preview video on Roblox (data-video) play it, silent, over the picture: while the mouse is on the card,
+// or on touch screens while the picture is in the middle of the screen. Fetched whole, like the background, on first use.
+if (!calm && !navigator.connection?.saveData) {
+  const touch = !matchMedia('(hover: hover)').matches;
+  document.querySelectorAll('.game[data-video]').forEach(card => {
+    let clip, wanted = false;
+    async function play() {
+      wanted = true;
+      if (!clip) {
+        clip = document.createElement('video');
+        clip.className = 'preview';
+        clip.muted = clip.loop = clip.playsInline = true;
+        card.querySelector('.cover').append(clip);
+        try {
+          const response = await fetch(`assets/video-${card.dataset.place}.mp4?v=${card.dataset.video}`);
+          if (!response.ok) throw new Error(response.status);
+          clip.src = URL.createObjectURL(new Blob([await response.arrayBuffer()], { type: 'video/mp4' }));
+        } catch {
+          clip.remove();
+          clip = undefined; // tried again next time
+          return;
+        }
+      }
+      if (!wanted || !clip.src) return;
+      await clip.play();
+      if (wanted) clip.classList.add('on');
+    }
+    function stop() {
+      wanted = false;
+      clip?.classList.remove('on');
+      clip?.pause();
+    }
+    const start = () => play().catch(() => {});
+    if (touch) {
+      new IntersectionObserver(([entry]) => entry.isIntersecting ? start() : stop(), { rootMargin: '-25% 0px -25% 0px', threshold: 0.6 }).observe(card.querySelector('.cover'));
+    } else {
+      card.addEventListener('mouseenter', start);
+      card.addEventListener('mouseleave', stop);
+    }
+  });
+}
 
 const status = document.querySelector('.status');
 document.querySelector('[data-copy]').addEventListener('click', async event => {

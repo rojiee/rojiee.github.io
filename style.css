@@ -1,11 +1,9 @@
-/* A dark room and a projector. Names are thrown on the screen out of register, with an orange edge above and
-   a blue one below; small type sits quietly under them; game pictures melt into the black and carry the colour. */
+/* Black and off-white only, no glow: the game pictures carry the colour. */
 :root {
   --edge: 20px;
   --lamp: #f4f2ed;
   --quiet: #b3b1ac;
-  --warm: #ff7a1a;
-  --cold: #2450ff;
+  --line: #ffffff59;
   --display: "Archivo", "Arial Black", Arial, sans-serif;
   --spring: cubic-bezier(.2, .9, .25, 1.12);
   color: var(--lamp);
@@ -14,6 +12,7 @@
   font: 400 1rem/1.5 "Archivo", system-ui, sans-serif;
   letter-spacing: .01em;
   scroll-behavior: smooth;
+  scrollbar-gutter: stable;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -26,11 +25,7 @@ a, button { color: inherit; touch-action: manipulation; -webkit-tap-highlight-co
 button { font: inherit; cursor: pointer; }
 :focus-visible { outline: 3px solid var(--lamp); outline-offset: 4px; border-radius: 6px; }
 
-/* Projected type: the shadows are the colour fringes and the lamp's glow. */
-h1, h2 {
-  position: relative; font: 800 1em/1.02 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: -.03em; overflow-wrap: break-word;
-  text-shadow: 0 -.018em .05em var(--warm), -.018em .018em .05em var(--cold), .008em .026em .07em var(--cold), 0 0 .22em #f4f2ed40;
-}
+h1, h2 { font: 800 1em/1.02 var(--display); font-stretch: 112%; text-transform: uppercase; letter-spacing: -.03em; overflow-wrap: break-word; }
 
 /* Background video. The still shows until it plays, or instead of it. */
 .backdrop { position: fixed; top: 0; left: 0; z-index: -1; width: 100%; height: 100vh; height: 100lvh; background: #000; }
@@ -43,7 +38,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; justify-content: s
 .me img { width: 56px; border-radius: 30%; background: #d4d4d4; }
 h1 { font-size: clamp(2.6rem, 14vw, 4rem); white-space: nowrap; }
 .social { display: flex; margin-left: -12px; }
-.social a, .social button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: none; transition: transform .35s var(--spring), filter .2s; }
+.social a, .social button { display: grid; place-items: center; width: 46px; height: 46px; padding: 0; border: 0; background: none; transition: transform .35s var(--spring); }
 .social svg { width: 22px; height: 22px; fill: currentColor; }
 .status { flex-basis: 100%; }
 .status:empty { display: none; }
@@ -59,58 +54,63 @@ dd { font-weight: 700; font-size: 1.125rem; font-variant-numeric: tabular-nums; 
 .catalog { display: grid; gap: 32px; }
 @media (max-width: 359px) { .totals { gap: 4px 12px; } .totals dt { font-size: .75rem; } }
 
-.game { scroll-margin-top: 12px; }
-.cover { display: block; margin: 0 calc(var(--edge) * -1); }
-.lead { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask: linear-gradient(#000 66%, #0000 98%); mask: linear-gradient(#000 66%, #0000 98%); }
-.info { position: relative; margin-top: -1.5rem; }
+/* Every card has the same rows. Spare height goes under the text, so numbers and buttons line up across a row. */
+.game { display: flex; flex-direction: column; scroll-margin-top: 12px; }
+.cover { display: grid; margin: 0 calc(var(--edge) * -1); }
+.lead, .preview { grid-area: 1 / 1; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; -webkit-mask: linear-gradient(#000 66%, #0000 98%); mask: linear-gradient(#000 66%, #0000 98%); }
+/* Preview video, over the picture */
+.preview { opacity: 0; transition: opacity .35s; }
+.preview.on { opacity: 1; }
+.info { position: relative; display: grid; flex: 1; grid-template-columns: 1fr auto; grid-template-rows: auto auto 1fr auto auto; gap: 0 10px; margin-top: -1.5rem; }
+.info > * { grid-column: 1 / -1; }
 h2 { font-size: clamp(1.75rem, 8.4vw, 2.25rem); }
 .facts { display: flex; flex-wrap: wrap; gap: 0 16px; margin-top: 6px; color: var(--quiet); font-size: .9375rem; }
 .hook { max-width: 52ch; margin-top: 4px; text-wrap: pretty; }
 .stats { margin-top: 8px; }
-.play {
-  display: grid; place-items: center; min-height: 50px; margin-top: 12px; border-radius: 14px;
-  background: var(--lamp); color: #000; font-weight: 700; font-size: 1.125rem; text-decoration: none;
-  transition: transform .35s var(--spring), box-shadow .2s;
-}
-.play:active { transform: scale(.97); }
-summary { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding-right: 12px; color: var(--quiet); cursor: pointer; list-style: none; transition: color .15s; }
+.play, summary { display: grid; place-items: center; min-height: 50px; border-radius: 14px; font-weight: 700; cursor: pointer; transition: transform .35s var(--spring), background .15s, border-color .15s; }
+.play { background: var(--lamp); color: #000; font-size: 1.125rem; text-decoration: none; }
+.info .play { grid-column: 1; margin-top: 12px; }
+.play:active, summary:active { transform: scale(.97); }
+.info details { grid-column: 2; margin-top: 12px; }
+summary { padding: 0 16px; border: 1.5px solid var(--line); background: #000; font-weight: 600; font-size: .9375rem; list-style: none; }
 summary::-webkit-details-marker { display: none; }
-summary::after { content: ""; width: 8px; height: 8px; margin-top: -5px; border: solid; border-width: 0 2px 2px 0; transform: rotate(45deg); transition: transform .35s var(--spring); }
-details[open] summary { color: var(--lamp); }
-details[open] summary::after { margin-top: 5px; transform: rotate(225deg); }
-details p { max-width: 60ch; padding-bottom: 12px; text-wrap: pretty; }
-.shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; max-width: 520px; padding: 4px 4px 12px; }
-.shots a { overflow: hidden; border-radius: 10px; opacity: .55; transition: opacity .2s; }
-.shots a[aria-current] { opacity: 1; box-shadow: 0 -2px 3px var(--warm), 0 2px 3px var(--cold), 0 0 0 1.5px var(--lamp); }
+/* Only without JavaScript: the text opens in place, under the buttons */
+.info details[open] { grid-column: 1 / -1; }
+details[open] summary { margin-bottom: 12px; }
+.shots { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; }
+.shots a { overflow: hidden; border: 2px solid #0000; border-radius: 10px; opacity: .6; transition: opacity .2s; }
+.shots a[aria-current] { border-color: var(--lamp); opacity: 1; }
 .shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 
-/* Motion: everything arrives the way a projector finds focus. script.js adds .wait, .enter and .focus;
-   without it the page simply shows. */
-@keyframes sharpen {
-  from { opacity: 0; filter: blur(.16em); text-shadow: 0 -.12em .1em var(--warm), -.07em .13em .1em var(--cold), .07em .14em .12em var(--cold), 0 0 .5em #f4f2ed8c; }
-  55% { opacity: 1; }
-}
-@keyframes focus { from { opacity: 0; filter: blur(22px) brightness(1.8); } }
+/* About a game: script.js opens it over the page, so nothing on the page moves.
+   From the bottom edge on phones, in the middle on wider screens. */
+html:has(.sheet[open]) { overflow: hidden; }
+.sheet { width: 100%; max-width: 640px; max-height: 90vh; max-height: 90dvh; margin: auto auto 0; padding: 0; border: 0; border-radius: 20px 20px 0 0; background: #141414; color: inherit; overflow: hidden; }
+.sheet[open] { display: flex; flex-direction: column; animation: sheet .32s cubic-bezier(.2, .7, .2, 1); }
+.sheet::backdrop { background: #000000b3; }
+.sheet .scroll { overflow-y: auto; overscroll-behavior: contain; }
+.sheet .large { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.sheet .text { padding: 12px 20px 20px; }
+.sheet .facts { margin: 6px 0 12px; }
+.sheet .shots { margin-bottom: 16px; }
+.sheet .text > p:not(.facts) { margin-top: 12px; text-wrap: pretty; }
+.sheet .bar { padding: 12px 20px calc(12px + env(safe-area-inset-bottom)); border-top: 1px solid #ffffff26; }
+.sheet .close { position: absolute; top: 12px; right: 12px; z-index: 1; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #000000bf; }
+.sheet .close svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; }
+@keyframes sheet { from { opacity: 0; transform: translateY(40px); } }
+
+/* Motion: pictures come into focus as they arrive. script.js adds .wait, .enter and .focus; without it the page simply shows. */
+@keyframes focus { from { opacity: 0; filter: blur(14px); } }
 @keyframes settle { from { opacity: 0; } }
-@keyframes defocus { to { opacity: .15; filter: blur(.09em); } }
-h1 { animation: sharpen 1.1s cubic-bezier(.2, .7, .2, 1) backwards; }
 .game.wait { opacity: 0; }
 .game.enter { animation: settle .5s ease-out var(--delay, 0s) backwards; }
-.game.enter h2 { animation: sharpen .9s cubic-bezier(.2, .7, .2, 1) calc(var(--delay, 0s) + .1s) backwards; }
-.lead.focus { animation: focus .9s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) backwards; }
-@supports (animation-timeline: scroll()) {
-  .me { animation: defocus linear both; animation-timeline: scroll(); animation-range: 60px 420px; }
-}
+.focus { animation: focus .7s cubic-bezier(.2, .7, .2, 1) var(--delay, 0s) backwards; }
 @media (hover: hover) {
-  .social a:hover, .social button:hover { transform: scale(1.18); filter: drop-shadow(0 -2px 1px var(--warm)) drop-shadow(0 2px 1px var(--cold)); }
-  .play:hover { transform: scale(1.03); box-shadow: 0 -4px 10px -1px var(--warm), 0 5px 12px -1px var(--cold); }
+  .social a:hover, .social button:hover { transform: scale(1.15); }
+  .play:hover { background: #fff; transform: scale(1.02); }
+  summary:hover { border-color: var(--lamp); }
   .shots a:hover { opacity: 1; }
-  summary:hover, footer a:hover { color: var(--lamp); }
-}
-@supports (interpolate-size: allow-keywords) {
-  :root { interpolate-size: allow-keywords; }
-  details::details-content { height: 0; overflow: clip; transition: height .35s cubic-bezier(.2, .7, .2, 1), content-visibility .35s allow-discrete; }
-  details[open]::details-content { height: auto; }
+  footer a:hover { color: var(--lamp); }
 }
 
 footer { padding: 20px 0 calc(24px + env(safe-area-inset-bottom)); }
@@ -121,20 +121,18 @@ footer a { display: inline-block; padding: 12px 12px 12px 0; color: var(--quiet)
   header { padding-top: 26px; }
   .me img { width: 64px; }
   .totals { margin: 10px 0 24px; gap: 4px 28px; }
-  .catalog { grid-template-columns: 1fr 1fr; align-items: start; gap: 40px 32px; }
+  .catalog { grid-template-columns: 1fr 1fr; gap: 40px 32px; }
   .cover { margin: 0; }
-  .lead { border-radius: 14px; }
+  .lead, .preview { border-radius: 14px; }
+  .sheet { margin: auto; border-radius: 20px; }
   h2 { font-size: clamp(1.75rem, 3vw, 2.25rem); }
-  .hook { min-height: 3em; }
   /* Odd number of games: the newest takes the whole first row, picture beside text, so no gap is left at the end */
-  .game:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: start; gap: 32px; }
-  .game:first-child:nth-last-child(odd) .lead { -webkit-mask: linear-gradient(90deg, #000 72%, #0000 99%); mask: linear-gradient(90deg, #000 72%, #0000 99%); }
+  .game:first-child:nth-last-child(odd) { grid-column: 1 / -1; display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; gap: 32px; }
+  .game:first-child:nth-last-child(odd) :is(.lead, .preview) { -webkit-mask: linear-gradient(90deg, #000 72%, #0000 99%); mask: linear-gradient(90deg, #000 72%, #0000 99%); }
   .game:first-child:nth-last-child(odd) .info { margin: 0; }
   .game:first-child:nth-last-child(odd) h2 { font-size: clamp(1.75rem, 4.5vw, 4rem); }
-  .game:first-child:nth-last-child(odd) .hook { min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
-  details::details-content { transition: none; }
 }
